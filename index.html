@@ -97,14 +97,18 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, .22);
     }
     .topbar-inner {
-      max-width: 1240px;
+      max-width: 100%;
+      width: 100%;
       margin: 0 auto;
-      padding: 9px 14px;
+      padding: 9px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: nowrap;
+    }
+    @media (min-width: 769px) {
+      .topbar-inner { padding: 10px 24px; }
     }
     .brand-wrap {
       display: flex;
@@ -233,8 +237,9 @@
     .app-shell {
       display: flex;
       min-height: calc(100vh - 58px);
-      max-width: 1240px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
     }
     .shell-rail {
       display: none;
@@ -572,7 +577,7 @@
     }
     .cbt-header-inner {
       width: 100%;
-      max-width: 1520px;
+      max-width: 100%;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -1760,7 +1765,7 @@
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    /* Stylish Featured 5 Free Tests */
+    /* Topic Wise Test (5 Tests in a clean vertical line) */
     .free-tests-box {
       background: linear-gradient(135deg, #0b2854 0%, #1e3a8a 100%);
       border-radius: 18px;
@@ -1769,9 +1774,9 @@
       box-shadow: 0 12px 26px rgba(11, 40, 84, 0.22);
       color: #fff;
     }
-    .free-tests-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    .free-tests-list {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
       margin-top: 12px;
     }
@@ -1779,13 +1784,49 @@
       background: #fff;
       color: #0f172a;
       border-radius: 14px;
-      padding: 13px;
+      padding: 13px 14px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
     }
+    .free-test-info {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      min-width: 210px;
+      flex: 1 1 260px;
+    }
+    .free-test-actions {
+      display: flex;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+    @media (max-width: 560px) {
+      .free-test-card { flex-direction: column; align-items: stretch; }
+      .free-test-info { min-width: 0; flex: 1 1 auto; }
+      .free-test-actions { width: 100%; }
+      .free-test-actions .btn { flex: 1; }
+    }
+    .topic-more-btn {
+      margin-top: 12px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .topic-more-btn:hover { background: rgba(255, 255, 255, 0.22); }
     .free-test-num {
       width: 32px;
       height: 32px;
@@ -2175,6 +2216,7 @@
         featuredFreeTestIds: [],
         showTimeTableButton: true,
         timeTableButtonLabel: "Time Table",
+        timeTableButtonOrder: 0,
         timeTableEntries: [],
         meritListLinks: []
       },
@@ -2996,6 +3038,7 @@
         featuredFreeTestIds: Array.isArray(d.featuredFreeTestIds) ? [...new Set(d.featuredFreeTestIds.filter(Boolean))].slice(0, 5) : [],
         showTimeTableButton: d.showTimeTableButton !== false,
         timeTableButtonLabel: String(d.timeTableButtonLabel || "Time Table").trim() || "Time Table",
+        timeTableButtonOrder: Math.max(0, Math.min(50, Number.isFinite(Number(d.timeTableButtonOrder)) ? Math.floor(Number(d.timeTableButtonOrder)) : 0)),
         timeTableEntries: (d.timeTableEntries || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0)),
         meritListLinks: (d.meritListLinks || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0))
       };
@@ -3890,7 +3933,7 @@
         state.pendingAction = action;
         openSignInModal();
         if (action.type === "PRACTICE") {
-          showBanner("Sign in with Google & register to attempt this test. The 5 Free Mock Tests on Home require no login.");
+          showBanner("Sign in with Google & register to attempt this test.");
         }
         return;
       }
@@ -4598,18 +4641,23 @@
       const links = state.config.showQuickLinksBar === false ? [] : (state.config.quickLinks || []).filter(l => l && l.label && l.url);
       if (!links.length && !showTt) return "";
       const normUrl = (u) => /^https?:\/\//i.test(u) ? u : `https://${u}`;
+      const combined = links.map(l => ({ kind: "link", data: l }));
+      if (showTt) {
+        const rawOrder = Number.isFinite(Number(state.config.timeTableButtonOrder)) ? Math.floor(Number(state.config.timeTableButtonOrder)) : 0;
+        const insertAt = Math.max(0, Math.min(combined.length, rawOrder));
+        combined.splice(insertAt, 0, { kind: "tt" });
+      }
       return `
         <div class="quick-links-bar" aria-label="Quick External Links">
-          ${showTt ? `
+          ${combined.map(item => item.kind === "tt" ? `
             <button type="button" class="quick-link-pill tt-pill" id="openTimeTableBtn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="#fcd34d"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
               <span>${esc(ttLabel)}</span>
             </button>
-          ` : ""}
-          ${links.map(l => `
-            <a class="quick-link-pill" href="${esc(normUrl(l.url))}" target="_blank" rel="noopener noreferrer">
-              ${getQuickLinkIconHtml(l.icon)}
-              <span>${esc(l.label)}</span>
+          ` : `
+            <a class="quick-link-pill" href="${esc(normUrl(item.data.url))}" target="_blank" rel="noopener noreferrer">
+              ${getQuickLinkIconHtml(item.data.icon)}
+              <span>${esc(item.data.label)}</span>
             </a>
           `).join("")}
         </div>
@@ -4675,36 +4723,38 @@
       const tests = ids.map(id => byId.get(id)).filter(Boolean);
       if (!tests.length) return "";
       return `
-        <section class="free-tests-box" aria-label="Free Mock Tests">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <div>
-              <h2 style="margin:0;font-size:18px;color:#fff;">&#11088; Free Mock Tests</h2>
-              <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">Start instantly &mdash; no login required</div>
-            </div>
-            <span style="background:#059669;color:#fff;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800;">${tests.length} FREE</span>
+        <section class="free-tests-box" aria-label="Topic Wise Test">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:rgba(245,158,11,0.2);color:#fcd34d;flex-shrink:0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+            </span>
+            <h2 style="margin:0;font-size:18px;color:#fff;">Topic Wise Test</h2>
           </div>
-          <div class="free-tests-grid">
+          <div class="free-tests-list">
             ${tests.map((t, idx) => `
               <div class="free-test-card">
-                <div style="display:flex;gap:10px;align-items:flex-start;">
+                <div class="free-test-info">
                   <span class="free-test-num">0${idx + 1}</span>
                   <div style="min-width:0;flex:1;">
-                    <strong style="font-size:14px;display:block;line-height:1.3;">${esc(t.title)}</strong>
-                    <div style="font-size:11.5px;color:var(--slate-500);margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <strong style="font-size:14.5px;display:block;line-height:1.3;">${esc(t.title)}</strong>
+                    <div style="font-size:11.5px;color:var(--slate-500);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
                       <span>${t.questionCount} Qs</span>
                       <span>&bull; ${t.durationMinutes} min</span>
                       ${Number(t.marksNegative) > 0 ? `<span style="color:var(--rose-600);">&bull; -${t.marksNegative}</span>` : ""}
-                      <span style="background:#ecfdf5;color:#059669;font-weight:800;font-size:10px;padding:1px 6px;border-radius:6px;">NO LOGIN</span>
                     </div>
                   </div>
                 </div>
-                <div style="display:flex;gap:8px;">
-                  <button type="button" class="btn btn-primary" style="flex:1;padding:8px 10px;font-size:12.5px;" data-prac-test="${esc(t.testId)}">Start Test</button>
-                  <button type="button" class="btn btn-outline" style="flex:1;padding:8px 10px;font-size:12.5px;color:var(--emerald-600);border-color:var(--emerald-600);" data-prac-quiz="${esc(t.testId)}">Quiz Mode</button>
+                <div class="free-test-actions">
+                  <button type="button" class="btn btn-primary" style="padding:8px 14px;font-size:12.5px;white-space:nowrap;" data-play-prac="${esc(t.testId)}" data-mode="TEST">Start Test</button>
+                  <button type="button" class="btn btn-outline" style="padding:8px 14px;font-size:12.5px;white-space:nowrap;color:var(--emerald-600);border-color:var(--emerald-600);" data-play-prac="${esc(t.testId)}" data-mode="QUIZ">Quiz Mode</button>
                 </div>
               </div>
             `).join("")}
           </div>
+          <button type="button" class="topic-more-btn" data-jump-tab="TESTS">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+            <span>More &rarr;</span>
+          </button>
         </section>
       `;
     }
@@ -5621,6 +5671,9 @@
           </div>
         `).join("");
         const qlList = state.config.quickLinks || [];
+        const ttOrderIdx = Math.max(0, Math.min(qlList.length, Number.isFinite(Number(state.config.timeTableButtonOrder)) ? Math.floor(Number(state.config.timeTableButtonOrder)) : 0));
+        const combinedQlList = qlList.map((q, origIdx) => ({ kind: "link", origIdx, data: q }));
+        combinedQlList.splice(ttOrderIdx, 0, { kind: "tt" });
         const selectedQlIcon = state.newQlIcon || "dot";
         const qlIconChipsHtml = QUICK_LINK_ICONS.map(opt => `
           <button type="button" class="ql-icon-chip ${selectedQlIcon === opt.key ? "active" : ""}" data-pick-ql-icon="${opt.key}">
@@ -5628,26 +5681,49 @@
             <span>${esc(opt.label)}</span>
           </button>
         `).join("");
-        const quickLinksAdmHtml = qlList.map((q, i) => `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--slate-200);min-width:0;flex-wrap:wrap;">
-            <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;overflow:hidden;">
-              <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#0b2854;flex-shrink:0;">${getQuickLinkIconHtml(q.icon)}</span>
-              <div style="min-width:0;flex:1;overflow:hidden;">
-                <strong>${esc(q.label)}</strong>
-                <div style="font-size:11.5px;color:var(--royal-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(q.url)}</div>
+        const quickLinksAdmHtml = combinedQlList.map((entry, cIdx) => {
+          if (entry.kind === "tt") {
+            return `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;min-width:0;flex-wrap:wrap;margin:4px 0;">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;overflow:hidden;">
+                  <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#0b2854;color:#fcd34d;flex-shrink:0;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+                  </span>
+                  <div style="min-width:0;flex:1;overflow:hidden;">
+                    <strong style="color:#0b2854;">${esc(state.config.timeTableButtonLabel || "Time Table")}</strong>
+                    <div style="font-size:11.5px;color:var(--royal-600);">${state.config.showTimeTableButton !== false ? "Built-in Time Table button (use arrows to reorder)" : "Built-in Time Table button (currently hidden)"}</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
+                  <button type="button" class="seq-btn" data-ql-comb-up="${cIdx}" ${cIdx === 0 ? "disabled" : ""} title="Move Left">&uarr;</button>
+                  <button type="button" class="seq-btn" data-ql-comb-dn="${cIdx}" ${cIdx === combinedQlList.length - 1 ? "disabled" : ""} title="Move Right">&darr;</button>
+                </div>
+              </div>
+            `;
+          }
+          const q = entry.data;
+          const i = entry.origIdx;
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--slate-200);min-width:0;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;overflow:hidden;">
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#0b2854;flex-shrink:0;">${getQuickLinkIconHtml(q.icon)}</span>
+                <div style="min-width:0;flex:1;overflow:hidden;">
+                  <strong>${esc(q.label)}</strong>
+                  <div style="font-size:11.5px;color:var(--royal-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(q.url)}</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;flex-wrap:wrap;">
+                <select data-ql-icon-edit="${i}" aria-label="Change icon for ${esc(q.label)}" style="width:auto;min-width:96px;padding:4px 6px;font-size:11.5px;height:32px;">
+                  ${QUICK_LINK_ICONS.map(opt => `<option value="${opt.key}" ${(q.icon || "dot") === opt.key ? "selected" : ""}>${esc(opt.label)}</option>`).join("")}
+                </select>
+                <button type="button" class="btn btn-outline" style="padding:5px 9px;font-size:12px;" data-edit-ql="${i}">Edit</button>
+                <button type="button" class="seq-btn" data-ql-comb-up="${cIdx}" ${cIdx === 0 ? "disabled" : ""} title="Move Left">&uarr;</button>
+                <button type="button" class="seq-btn" data-ql-comb-dn="${cIdx}" ${cIdx === combinedQlList.length - 1 ? "disabled" : ""} title="Move Right">&darr;</button>
+                <button type="button" class="btn btn-rose" style="padding:5px 9px;font-size:12px;" data-del-ql="${i}">Remove</button>
               </div>
             </div>
-            <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;flex-wrap:wrap;">
-              <select data-ql-icon-edit="${i}" aria-label="Change icon for ${esc(q.label)}" style="width:auto;min-width:96px;padding:4px 6px;font-size:11.5px;height:32px;">
-                ${QUICK_LINK_ICONS.map(opt => `<option value="${opt.key}" ${(q.icon || "dot") === opt.key ? "selected" : ""}>${esc(opt.label)}</option>`).join("")}
-              </select>
-              <button type="button" class="btn btn-outline" style="padding:5px 9px;font-size:12px;" data-edit-ql="${i}">Edit</button>
-              <button type="button" class="seq-btn" data-ql-up="${i}" ${i === 0 ? "disabled" : ""} title="Move Left">&uarr;</button>
-              <button type="button" class="seq-btn" data-ql-dn="${i}" ${i === qlList.length - 1 ? "disabled" : ""} title="Move Right">&darr;</button>
-              <button type="button" class="btn btn-rose" style="padding:5px 9px;font-size:12px;" data-del-ql="${i}">Remove</button>
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
         bodyHtml = `
           <div class="card stack">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -6128,10 +6204,10 @@
 
           <div class="card stack" style="border-color:#93c5fd;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <h3 style="margin:0;">&#11088; Home Free Tests (No Login Required)</h3>
+              <h3 style="margin:0;">&#128218; Home Topic Wise Tests (5 slots)</h3>
               <span class="badge badge-blue" id="freeTestsCountBadge">${freeIdsSet.size} / 5</span>
             </div>
-            <div style="font-size:12px;color:var(--slate-500);">Choose up to 5 tests to display stylishly below Home instructions. Guests can attempt these without login; all other tests require login.</div>
+            <div style="font-size:12px;color:var(--slate-500);">Choose up to 5 tests to display as &ldquo;Topic Wise Test&rdquo; below Home instructions. Guests can attempt these without login; all other tests require login.</div>
             <div style="display:grid;gap:6px;max-height:240px;overflow-y:auto;">
               ${publicAllPrac.map(t => `
                 <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--slate-200);border-radius:10px;cursor:pointer;">
@@ -6141,7 +6217,7 @@
                 </label>
               `).join("") || `<div style="font-size:12px;color:var(--slate-500);">Publish public practice tests first.</div>`}
             </div>
-            <button type="button" class="btn btn-primary" id="saveFreeTestsBtn">Save Featured Free Tests (${freeIdsSet.size}/5)</button>
+            <button type="button" class="btn btn-primary" id="saveFreeTestsBtn">Save Topic Wise Tests (${freeIdsSet.size}/5)</button>
           </div>
 
           ${codeOnlyPrac.length ? `
@@ -6405,17 +6481,37 @@
             renderAdminTab();
           }
         });
-        el.querySelectorAll("[data-ql-up]").forEach(b => b.onclick = () => {
-          const i = Number(b.getAttribute("data-ql-up"));
+        const buildCombinedQl = () => {
+          const arr = (state.config.quickLinks || []).map(q => ({ kind: "link", data: q }));
+          const rawOrd = Number.isFinite(Number(state.config.timeTableButtonOrder)) ? Math.floor(Number(state.config.timeTableButtonOrder)) : 0;
+          arr.splice(Math.max(0, Math.min(arr.length, rawOrd)), 0, { kind: "tt" });
+          return arr;
+        };
+        const applyCombinedQl = (arr) => {
+          const nextLinks = [];
+          let nextTtOrd = 0;
+          arr.forEach(item => {
+            if (item.kind === "tt") nextTtOrd = nextLinks.length;
+            else nextLinks.push({ ...item.data, orderIndex: nextLinks.length });
+          });
+          state.config.quickLinks = nextLinks;
+          state.config.timeTableButtonOrder = nextTtOrd;
+        };
+        el.querySelectorAll("[data-ql-comb-up]").forEach(b => b.onclick = () => {
+          const i = Number(b.getAttribute("data-ql-comb-up"));
+          const arr = buildCombinedQl();
           if (i > 0) {
-            [state.config.quickLinks[i - 1], state.config.quickLinks[i]] = [state.config.quickLinks[i], state.config.quickLinks[i - 1]];
+            [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+            applyCombinedQl(arr);
             renderAdminTab();
           }
         });
-        el.querySelectorAll("[data-ql-dn]").forEach(b => b.onclick = () => {
-          const i = Number(b.getAttribute("data-ql-dn"));
-          if (i < state.config.quickLinks.length - 1) {
-            [state.config.quickLinks[i + 1], state.config.quickLinks[i]] = [state.config.quickLinks[i], state.config.quickLinks[i + 1]];
+        el.querySelectorAll("[data-ql-comb-dn]").forEach(b => b.onclick = () => {
+          const i = Number(b.getAttribute("data-ql-comb-dn"));
+          const arr = buildCombinedQl();
+          if (i < arr.length - 1) {
+            [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+            applyCombinedQl(arr);
             renderAdminTab();
           }
         });
@@ -6449,7 +6545,11 @@
           };
         });
         el.querySelectorAll("[data-del-ql]").forEach(b => b.onclick = () => {
-          state.config.quickLinks.splice(Number(b.getAttribute("data-del-ql")), 1);
+          const delIdx = Number(b.getAttribute("data-del-ql"));
+          const rawOrd = Number.isFinite(Number(state.config.timeTableButtonOrder)) ? Math.floor(Number(state.config.timeTableButtonOrder)) : 0;
+          state.config.quickLinks.splice(delIdx, 1);
+          if (delIdx < rawOrd) state.config.timeTableButtonOrder = Math.max(0, rawOrd - 1);
+          else state.config.timeTableButtonOrder = Math.min(rawOrd, state.config.quickLinks.length);
           renderAdminTab();
         });
         const addQlBtn = document.getElementById("addQlBtn");
@@ -7034,7 +7134,7 @@
           const badge = document.getElementById("freeTestsCountBadge");
           if (badge) badge.textContent = `${checked.length} / 5`;
           const sb = document.getElementById("saveFreeTestsBtn");
-          if (sb) sb.textContent = `Save Featured Free Tests (${checked.length}/5)`;
+          if (sb) sb.textContent = `Save Topic Wise Tests (${checked.length}/5)`;
         });
         const saveFreeBtn = document.getElementById("saveFreeTestsBtn");
         if (saveFreeBtn) saveFreeBtn.onclick = async () => {
@@ -7042,7 +7142,7 @@
           try {
             state.config.featuredFreeTestIds = [...freeChecks].filter(c => c.checked).map(c => c.value).slice(0, 5);
             await saveConfigToFirestore();
-            showUploadSuccessDialog("Free Mock Tests Updated!", `<strong>${state.config.featuredFreeTestIds.length} Free Test(s)</strong> will now appear stylishly below Home instructions with no login required.`);
+            showUploadSuccessDialog("Topic Wise Tests Updated!", `<strong>${state.config.featuredFreeTestIds.length} Test(s)</strong> will now appear under Topic Wise Test on Home.`);
           } catch (err) {
             alert("Failed to save free tests: " + err.message);
           } finally {
@@ -7603,6 +7703,7 @@
         featuredFreeTestIds: (state.config.featuredFreeTestIds || []).slice(0, 5),
         showTimeTableButton: state.config.showTimeTableButton !== false,
         timeTableButtonLabel: String(state.config.timeTableButtonLabel || "Time Table").trim() || "Time Table",
+        timeTableButtonOrder: Math.max(0, Math.min(50, Number.isFinite(Number(state.config.timeTableButtonOrder)) ? Math.floor(Number(state.config.timeTableButtonOrder)) : 0)),
         timeTableEntries: state.config.timeTableEntries || [],
         blocks: state.config.blocks,
         socialLinks: state.config.socialLinks,
