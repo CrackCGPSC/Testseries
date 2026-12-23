@@ -72,6 +72,15 @@
       "orderIndex": 4
     }
   ],
+  "showQuickLinksBar": true,
+  "quickLinks": [
+    {
+      "id": "ql_1798023933848",
+      "label": "Home",
+      "url": "https://crackcgpsc.github.io/",
+      "orderIndex": 0
+    }
+  ],
   "meritListLinks": [
     {
       "id": "ml_1795226091967",
@@ -82,5 +91,5 @@
       "orderIndex": 0
     }
   ],
-  "updatedAtMs": 1795599041116
+  "updatedAtMs": 1798023972845
 }
