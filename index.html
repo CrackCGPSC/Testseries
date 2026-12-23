@@ -1698,6 +1698,125 @@
       width: 7px; height: 7px; border-radius: 50%;
       background: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.24);
     }
+    .quick-link-pill.tt-pill {
+      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+      border-color: rgba(251, 191, 36, 0.55);
+      cursor: pointer;
+    }
+    /* Moving Scheduled Test Marquee Strip */
+    .sched-marquee-strip {
+      display: flex;
+      align-items: center;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.08);
+    }
+    .sched-marquee-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 8px 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sched-marquee-viewport {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 7px 0;
+    }
+    .sched-marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      animation: schedMarqueeScroll 22s linear infinite;
+      padding-left: 16px;
+    }
+    .sched-marquee-strip:hover .sched-marquee-track { animation-play-state: paused; }
+    .sched-marquee-item {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0b2854;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .sched-marquee-item:hover { color: #1d4ed8; text-decoration: underline; }
+    @keyframes schedMarqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    /* Stylish Featured 5 Free Tests */
+    .free-tests-box {
+      background: linear-gradient(135deg, #0b2854 0%, #1e3a8a 100%);
+      border-radius: 18px;
+      padding: 16px;
+      margin: 14px 0;
+      box-shadow: 0 12px 26px rgba(11, 40, 84, 0.22);
+      color: #fff;
+    }
+    .free-tests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .free-test-card {
+      background: #fff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+    .free-test-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .attempts-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .tt-table-wrap { overflow-x: auto; border: 1px solid var(--slate-200); border-radius: 12px; }
+    .tt-table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13px; }
+    .tt-table th { background: #0b2854; color: #fff; text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 700; }
+    .tt-table td { padding: 10px 12px; border-top: 1px solid var(--slate-200); vertical-align: top; }
+    .tt-table tr:nth-child(even) td { background: #f8fafc; }
     @keyframes newBadgePulse {
       0%, 100% { transform: scale(1); box-shadow: 0 2px 8px rgba(225, 29, 72, 0.35); }
       50% { transform: scale(1.05); box-shadow: 0 3px 12px rgba(245, 158, 11, 0.5); }
@@ -1910,7 +2029,7 @@
     import {
       getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
       doc, getDoc, setDoc, updateDoc, deleteDoc, deleteField,
-      collection, query, where, limit, orderBy, startAfter, getDocs, serverTimestamp, Timestamp
+      collection, query, where, limit, orderBy, startAfter, getDocs, serverTimestamp, Timestamp, increment
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const ADMIN_EMAIL = "saketgiri73@gmail.com";
@@ -2053,9 +2172,18 @@
         ],
         showQuickLinksBar: true,
         quickLinks: [],
+        featuredFreeTestIds: [],
+        showTimeTableButton: true,
+        timeTableButtonLabel: "Time Table",
+        timeTableEntries: [],
         meritListLinks: []
       },
       catalog: { scheduled: [], practice: [], practiceFolders: [] },
+      testAttemptCounts: {},
+      testStatsLoaded: false,
+      editingPracticeCodeOnly: false,
+      editingPracticeAccessCode: "",
+      ttEditingId: null,
       schedCatFilter: "ALL",
       studentHomeFolderId: "",
       studentTestsFolderId: "",
@@ -2865,6 +2993,10 @@
         socialLinks: (d.socialLinks || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0)),
         showQuickLinksBar: d.showQuickLinksBar !== false,
         quickLinks: (d.quickLinks || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0)),
+        featuredFreeTestIds: Array.isArray(d.featuredFreeTestIds) ? [...new Set(d.featuredFreeTestIds.filter(Boolean))].slice(0, 5) : [],
+        showTimeTableButton: d.showTimeTableButton !== false,
+        timeTableButtonLabel: String(d.timeTableButtonLabel || "Time Table").trim() || "Time Table",
+        timeTableEntries: (d.timeTableEntries || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0)),
         meritListLinks: (d.meritListLinks || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0))
       };
     }
@@ -2886,6 +3018,8 @@
       const prac = pracRaw.map(v => ({
         ...v,
         folderId: String(v.folderId || ""),
+        isCodeOnly: Boolean(v.isCodeOnly),
+        accessCode: String(v.accessCode || "").trim().toUpperCase(),
         sortOrder: Number.isFinite(Number(v.sortOrder)) ? Number(v.sortOrder) : 999999,
         updatedMs: Number(v.updatedMs || toMillis(v.updatedAt))
       })).sort((a, b) => {
@@ -2903,6 +3037,50 @@
       })).sort((a, b) => (a.orderIndex - b.orderIndex) || a.name.localeCompare(b.name));
 
       state.catalog = { scheduled: sched, practice: prac, practiceFolders: folders };
+    }
+
+    function genShortAccessCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    async function incrementTestAttemptCount(testId) {
+      const tid = String(testId || "").trim();
+      if (!tid || tid.startsWith("local_")) return;
+      const statsRef = doc(db, "portalData", "testStats");
+      try {
+        await updateDoc(statsRef, {
+          [`counts.${tid}`]: increment(1),
+          lastTestId: tid,
+          updatedAt: serverTimestamp()
+        });
+      } catch (_) {
+        try {
+          await setDoc(statsRef, {
+            counts: { [tid]: 1 },
+            lastTestId: tid,
+            updatedAt: serverTimestamp()
+          });
+        } catch (__) {}
+      }
+    }
+
+    async function fetchTestStatsForAdmin(force = false) {
+      if (!isAdmin()) return;
+      if (state.testStatsLoaded && !force) return;
+      try {
+        const snap = await getDoc(doc(db, "portalData", "testStats"));
+        state.testAttemptCounts = snap.exists() ? (snap.data().counts || {}) : {};
+        state.testStatsLoaded = true;
+        if (state.tab === "ADMIN") renderAdminTab();
+      } catch (_) {}
+    }
+
+    function isFeaturedFreeTest(testId) {
+      const ids = (state.config.featuredFreeTestIds || []).slice(0, 5);
+      return Boolean(testId && ids.includes(testId));
     }
 
     const SEEN_TESTS_KEY = "crack_cgpsc_seen_tests_v1";
@@ -3702,17 +3880,17 @@
       }
     }
 
-    // --- Action Gate (1 Free Practice Trial for Guests, Login Required from 2nd Practice & All Scheduled) ---
+    // --- Action Gate (5 Featured Free Tests Require No Login; All Other Tests Require Login + Registration) ---
     function gateAction(action) {
-      if (action.type === "PRACTICE" && !(state.user && state.profile) && !hasUsedGuestPractice()) {
-        executeAction({ ...action, isGuestTrial: true });
+      if (action.type === "PRACTICE" && isFeaturedFreeTest(action.testId)) {
+        executeAction({ ...action, isGuestTrial: !(state.user && state.profile) });
         return;
       }
       if (!state.user) {
         state.pendingAction = action;
         openSignInModal();
-        if (action.type === "PRACTICE" && hasUsedGuestPractice()) {
-          showBanner("Your 1st free guest practice quiz is used! Sign in with Google for unlimited practice.");
+        if (action.type === "PRACTICE") {
+          showBanner("Sign in with Google & register to attempt this test. The 5 Free Mock Tests on Home require no login.");
         }
         return;
       }
@@ -3814,9 +3992,13 @@
           if (localCat) {
             return executeAction({ type: "SCHEDULED", summary: localCat });
           }
+          const pracCode = state.catalog.practice.find(x => x.accessCode && String(x.accessCode).toUpperCase() === action.code);
+          if (pracCode) {
+            return executeAction({ type: "PRACTICE", testId: pracCode.testId, mode: action.mode || "TEST" });
+          }
           const q = query(collection(db, "scheduledTests"), where("testCode", "==", action.code), limit(1));
           const qs = await getDocs(q);
-          if (qs.empty) return alert(`No scheduled test found for code "${action.code}".`);
+          if (qs.empty) return alert(`No scheduled or code-locked test found for code "${action.code}".`);
           const docSnap = qs.docs[0];
           const v = docSnap.data();
           executeAction({
@@ -4040,7 +4222,7 @@
 
     function getFolderTreeStats(folderId) {
       const folders = state.catalog.practiceFolders || [];
-      const tests = state.catalog.practice || [];
+      const tests = (state.catalog.practice || []).filter(t => !t.isCodeOnly);
       const directFolders = folders.filter(f => (f.parentId || "") === folderId).length;
       const visited = new Set([folderId]);
       const queue = [folderId];
@@ -4071,7 +4253,7 @@
 
     function renderFileManagerLibraryHtml(stateKey, searchValue = "") {
       const folders = state.catalog.practiceFolders || [];
-      const tests = state.catalog.practice || [];
+      const tests = (state.catalog.practice || []).filter(t => !t.isCodeOnly);
       const currentFolderId = state[stateKey] || "";
       const validIds = new Set(folders.map(f => f.id));
       const activeId = validIds.has(currentFolderId) ? currentFolderId : "";
@@ -4411,12 +4593,19 @@
     }
 
     function renderFloatingQuickLinksHtml() {
-      if (state.config.showQuickLinksBar === false) return "";
-      const links = (state.config.quickLinks || []).filter(l => l && l.label && l.url);
-      if (!links.length) return "";
+      const showTt = state.config.showTimeTableButton !== false;
+      const ttLabel = state.config.timeTableButtonLabel || "Time Table";
+      const links = state.config.showQuickLinksBar === false ? [] : (state.config.quickLinks || []).filter(l => l && l.label && l.url);
+      if (!links.length && !showTt) return "";
       const normUrl = (u) => /^https?:\/\//i.test(u) ? u : `https://${u}`;
       return `
         <div class="quick-links-bar" aria-label="Quick External Links">
+          ${showTt ? `
+            <button type="button" class="quick-link-pill tt-pill" id="openTimeTableBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#fcd34d"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+              <span>${esc(ttLabel)}</span>
+            </button>
+          ` : ""}
           ${links.map(l => `
             <a class="quick-link-pill" href="${esc(normUrl(l.url))}" target="_blank" rel="noopener noreferrer">
               ${getQuickLinkIconHtml(l.icon)}
@@ -4427,22 +4616,120 @@
       `;
     }
 
+    function openTimeTableModal() {
+      const title = state.config.timeTableButtonLabel || "Test Time Table";
+      const rows = (state.config.timeTableEntries || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0));
+      const bodyHtml = rows.length ? `
+        <div class="tt-table-wrap">
+          <table class="tt-table">
+            <thead><tr><th>Date</th><th>Day</th><th>Test Name</th><th>Timing</th><th>Syllabus / Topic</th></tr></thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td style="font-weight:700;color:var(--royal-600);white-space:nowrap;">${esc(r.date || "-")}</td>
+                  <td>${esc(r.day || "-")}</td>
+                  <td style="font-weight:700;">${esc(r.title || "-")}</td>
+                  <td style="color:var(--emerald-600);font-weight:600;white-space:nowrap;">${esc(r.timing || "-")}</td>
+                  <td style="color:var(--slate-500);">${esc(r.syllabus || "-")}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      ` : `<div style="padding:28px;text-align:center;color:var(--slate-500);font-size:13.5px;">Test Time Table will be published soon.</div>`;
+      openModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <h2 style="margin:0;font-size:18px;color:var(--navy-900);">&#128197; ${esc(title)}</h2>
+          <button type="button" class="btn btn-outline" id="closeTtModalBtn" style="padding:6px 12px;">Close</button>
+        </div>
+        ${bodyHtml}
+      `, true);
+      document.getElementById("closeTtModalBtn").onclick = closeModal;
+    }
+
+    function renderScheduledMarqueeHtml() {
+      const now = Date.now();
+      const active = (state.catalog.scheduled || []).filter(s => now <= s.windowEndMs);
+      if (!active.length) return "";
+      const makeItems = () => active.map(s => {
+        const live = now >= s.windowStartMs;
+        return `<button type="button" class="sched-marquee-item" data-marquee-sched="${esc(s.testId)}">
+          <span style="color:${live ? "#059669" : "#b45309"};">${live ? "● LIVE:" : "● UPCOMING:"}</span>
+          <span>${esc(s.title)}</span>
+          <span style="color:#64748b;font-weight:500;">• Tap to Open |</span>
+        </button>`;
+      }).join("");
+      return `
+        <div class="sched-marquee-strip" aria-label="New Scheduled Tests">
+          <span class="sched-marquee-badge">NEW SCHEDULED TEST</span>
+          <div class="sched-marquee-viewport">
+            <div class="sched-marquee-track">${makeItems()}${makeItems()}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeaturedFreeTestsHtml() {
+      const ids = (state.config.featuredFreeTestIds || []).slice(0, 5);
+      const byId = new Map((state.catalog.practice || []).map(p => [p.testId, p]));
+      const tests = ids.map(id => byId.get(id)).filter(Boolean);
+      if (!tests.length) return "";
+      return `
+        <section class="free-tests-box" aria-label="Free Mock Tests">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <h2 style="margin:0;font-size:18px;color:#fff;">&#11088; Free Mock Tests</h2>
+              <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">Start instantly &mdash; no login required</div>
+            </div>
+            <span style="background:#059669;color:#fff;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800;">${tests.length} FREE</span>
+          </div>
+          <div class="free-tests-grid">
+            ${tests.map((t, idx) => `
+              <div class="free-test-card">
+                <div style="display:flex;gap:10px;align-items:flex-start;">
+                  <span class="free-test-num">0${idx + 1}</span>
+                  <div style="min-width:0;flex:1;">
+                    <strong style="font-size:14px;display:block;line-height:1.3;">${esc(t.title)}</strong>
+                    <div style="font-size:11.5px;color:var(--slate-500);margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                      <span>${t.questionCount} Qs</span>
+                      <span>&bull; ${t.durationMinutes} min</span>
+                      ${Number(t.marksNegative) > 0 ? `<span style="color:var(--rose-600);">&bull; -${t.marksNegative}</span>` : ""}
+                      <span style="background:#ecfdf5;color:#059669;font-weight:800;font-size:10px;padding:1px 6px;border-radius:6px;">NO LOGIN</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn btn-primary" style="flex:1;padding:8px 10px;font-size:12.5px;" data-prac-test="${esc(t.testId)}">Start Test</button>
+                  <button type="button" class="btn btn-outline" style="flex:1;padding:8px 10px;font-size:12.5px;color:var(--emerald-600);border-color:var(--emerald-600);" data-prac-quiz="${esc(t.testId)}">Quiz Mode</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
     function renderHomeTab() {
       const el = document.getElementById("tabHOME");
+      const marqueeHtml = renderScheduledMarqueeHtml();
       const quickLinksHtml = renderFloatingQuickLinksHtml();
       const blocksHtml = state.config.blocks.filter(b => b.visible !== false).map(renderCmsBlockHtml).join("");
+      const freeTestsHtml = renderFeaturedFreeTestsHtml();
       const schedList = state.catalog.scheduled;
-      const hasPracOrFolders = (state.catalog.practice.length > 0 || (state.catalog.practiceFolders || []).length > 0);
+      const publicPrac = (state.catalog.practice || []).filter(p => !p.isCodeOnly);
+      const hasPracOrFolders = (publicPrac.length > 0 || (state.catalog.practiceFolders || []).length > 0);
       const pracFmHtml = hasPracOrFolders ? renderFileManagerLibraryHtml("studentHomeFolderId", state.studentFolderSearch) : "";
       const meritTableHtml = renderMeritLinksTableHtml(false);
 
       el.innerHTML = `
+        ${marqueeHtml}
         ${quickLinksHtml}
         <div class="cms-grid">${blocksHtml}</div>
+        ${freeTestsHtml}
         <div class="card">
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="var(--royal-600)"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
-            <strong style="font-size:14px;">Join Scheduled Test via Code</strong>
+            <strong style="font-size:14px;">Join Test via Code (Scheduled / Telegram)</strong>
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
             <input id="homeCodeInput" placeholder="e.g. CG7X2A" style="text-transform:uppercase;flex:1;" />
@@ -4454,12 +4741,20 @@
         ${hasPracOrFolders ? `<div class="sec-head-bar"><div class="sec-head-left"><span class="sec-head-accent lib"></span><span class="sec-head-ico lib"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></span><h2 class="sec-head-title">Practice &amp; Quiz Library</h2></div><button class="sec-head-link" data-jump-tab="TESTS">All Folders &rarr;</button></div>${pracFmHtml}` : ""}
         ${renderFooterHtml()}
       `;
+      const ttBtn = document.getElementById("openTimeTableBtn");
+      if (ttBtn) ttBtn.onclick = openTimeTableModal;
+      el.querySelectorAll("[data-marquee-sched]").forEach(btn => btn.onclick = () => {
+        const s = state.catalog.scheduled.find(x => x.testId === btn.getAttribute("data-marquee-sched"));
+        if (s) openPreExamInstructionsModal({ type: "SCHEDULED", summary: s });
+      });
       const triggerHomeCodeJoin = () => {
         const code = document.getElementById("homeCodeInput").value.trim().toUpperCase();
-        if (!code) return showBanner("Enter a Scheduled Test Code first.");
-        const match = state.catalog.scheduled.find(x => String(x.testCode || "").toUpperCase() === code);
-        if (match) openPreExamInstructionsModal({ type: "SCHEDULED", summary: match });
-        else openPreExamInstructionsModal({ type: "CODE", code });
+        if (!code) return showBanner("Enter a Test Code first.");
+        const matchSched = state.catalog.scheduled.find(x => String(x.testCode || "").toUpperCase() === code);
+        if (matchSched) return openPreExamInstructionsModal({ type: "SCHEDULED", summary: matchSched });
+        const matchPrac = state.catalog.practice.find(x => x.accessCode && String(x.accessCode).toUpperCase() === code);
+        if (matchPrac) return openPreExamInstructionsModal({ type: "PRACTICE", summary: matchPrac, mode: "TEST" });
+        openPreExamInstructionsModal({ type: "CODE", code });
       };
       document.getElementById("homeCodeJoinBtn").onclick = triggerHomeCodeJoin;
       document.getElementById("homeCodeInput").addEventListener("keydown", (e) => {
@@ -4542,7 +4837,7 @@
         <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--royal-50);border-color:#bfdbfe;">
           <div>
             <strong>Sign In for Official Scheduled Exams &amp; Admit Card</strong>
-            <div style="font-size:12.5px;color:var(--slate-500);">Practice scores are stored locally on this device (0 server reads). Sign in once for Scheduled Merit tests.</div>
+            <div style="font-size:12.5px;color:var(--slate-500);">Sign in once with Google to unlock all tests, Scheduled Merit Rank Lists, and your permanent Roll Number.</div>
           </div>
           <button class="btn btn-navy" id="resSignInBtn">Sign In with Google</button>
         </div>
@@ -4553,23 +4848,23 @@
           <div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
               <strong>${esc(a.testTitle)}</strong>
-              ${a.isScheduled ? `<span class="badge badge-amber">SCHEDULED</span>` : `<span class="badge badge-blue">LOCAL CACHE</span>`}
+              ${a.isScheduled ? `<span class="badge badge-amber">SCHEDULED</span>` : `<span class="badge badge-blue">PRACTICE</span>`}
             </div>
             <div style="font-size:12px;color:var(--slate-500);">${esc(a.mode)} MODE &bull; &#10003; ${a.correctCount} &bull; &#10007; ${a.wrongCount} &bull; Acc ${a.accuracyPercent}% ${a.submittedAtMs ? `&bull; ${fmtDate(a.submittedAtMs)}` : ""} ${a.appSwitchWarnings ? `&bull; &#9888; ${a.appSwitchWarnings} switches` : ""}</div>
           </div>
           <div class="mono" style="font-weight:800;color:var(--royal-600);font-size:16px;">${Number(a.totalScore).toFixed(2)} / ${Number(a.maxScore).toFixed(0)}</div>
         </div>
-      `).join("") || `<div class="card" style="font-size:13px;color:var(--slate-500);">No local exam attempts recorded on this device yet. Attempt a Practice or Scheduled test to save scorecards here instantly (0 Firebase reads).</div>`;
+      `).join("") || `<div class="card" style="font-size:13px;color:var(--slate-500);">No exam attempts recorded yet. Complete any Practice, Quiz, or Scheduled exam to view your scorecard here.</div>`;
 
       el.innerHTML = `
         ${meritTable}
         ${signInHint}
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
           <div>
-            <h2 style="margin:0;font-size:17px;">My Local Attempt History (${state.attempts.length})</h2>
-            <div style="font-size:12px;color:var(--slate-500);">Saved securely in browser localStorage (0 Firebase Read/Write quota used)</div>
+            <h2 style="margin:0;font-size:17px;">My Attempt History (${state.attempts.length})</h2>
+            <div style="font-size:12px;color:var(--slate-500);">Your recent Practice, Quiz &amp; Scheduled test scorecards</div>
           </div>
-          ${state.attempts.length ? `<button class="btn btn-outline" id="clearLocalAttemptsBtn" style="color:var(--rose-600);padding:7px 11px;font-size:12px;">Clear Local History</button>` : ""}
+          ${state.attempts.length ? `<button class="btn btn-outline" id="clearLocalAttemptsBtn" style="color:var(--rose-600);padding:7px 11px;font-size:12px;">Clear History</button>` : ""}
         </div>
         <div class="stack">${attemptsHtml}</div>
         ${renderFooterHtml()}
@@ -4579,10 +4874,10 @@
       const clrBtn = document.getElementById("clearLocalAttemptsBtn");
       if (clrBtn) {
         clrBtn.onclick = () => {
-          if (confirm("Clear local practice & cached scorecards from this browser?\n(Server-locked Scheduled exam records remain safe.)")) {
+          if (confirm("Clear practice scorecards from this browser?\n(Official Scheduled exam records remain safe.)")) {
             clearLocalAttempts();
             renderResultsTab();
-            showBanner("Cleared local attempt history.");
+            showBanner("Cleared attempt history.");
           }
         };
       }
@@ -4762,7 +5057,10 @@
     }
 
     function startExamPlayer(session) {
-      if (session.testId && !String(session.testId).startsWith("local_")) markTestSeen(session.testId);
+      if (session.testId && !String(session.testId).startsWith("local_")) {
+        markTestSeen(session.testId);
+        incrementTestAttemptCount(session.testId);
+      }
       state.player = {
         ...session,
         idx: 0,
@@ -5300,6 +5598,7 @@
     }
 
     function renderAdminTab() {
+      fetchTestStatsForAdmin(false);
       const el = document.getElementById("tabADMIN");
       const ghCfg = ghGetConfig();
       const ghReady = ghIsConfigured(ghCfg);
@@ -5338,10 +5637,11 @@
                 <div style="font-size:11.5px;color:var(--royal-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(q.url)}</div>
               </div>
             </div>
-            <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;">
+            <div style="display:flex;gap:5px;align-items:center;flex-shrink:0;flex-wrap:wrap;">
               <select data-ql-icon-edit="${i}" aria-label="Change icon for ${esc(q.label)}" style="width:auto;min-width:96px;padding:4px 6px;font-size:11.5px;height:32px;">
                 ${QUICK_LINK_ICONS.map(opt => `<option value="${opt.key}" ${(q.icon || "dot") === opt.key ? "selected" : ""}>${esc(opt.label)}</option>`).join("")}
               </select>
+              <button type="button" class="btn btn-outline" style="padding:5px 9px;font-size:12px;" data-edit-ql="${i}">Edit</button>
               <button type="button" class="seq-btn" data-ql-up="${i}" ${i === 0 ? "disabled" : ""} title="Move Left">&uarr;</button>
               <button type="button" class="seq-btn" data-ql-dn="${i}" ${i === qlList.length - 1 ? "disabled" : ""} title="Move Right">&darr;</button>
               <button type="button" class="btn btn-rose" style="padding:5px 9px;font-size:12px;" data-del-ql="${i}">Remove</button>
@@ -5435,6 +5735,43 @@
                 <input id="newQlUrl" placeholder="https://..." />
               </div>
               <button class="btn btn-primary" type="button" id="addQlBtn" style="height:42px;">+ Add Button</button>
+            </div>
+
+            <h3 style="margin:12px 0 0;">&#128197; Test Time Table (Home Quick Button)</h3>
+            <label class="switch-row">
+              <input type="checkbox" id="chkShowTimeTable" ${state.config.showTimeTableButton !== false ? "checked" : ""} />
+              <span>Show Time Table button inside Home Floating Buttons Bar</span>
+            </label>
+            <div class="field-group">
+              <label class="field-label" for="admTtBtnLabel">Time Table Button Name</label>
+              <input id="admTtBtnLabel" value="${esc(state.config.timeTableButtonLabel || "Time Table")}" placeholder="Time Table" />
+            </div>
+            ${(state.config.timeTableEntries || []).map((t, i) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid var(--slate-200);border-radius:10px;flex-wrap:wrap;">
+                <div style="flex:1;min-width:160px;">
+                  <div style="font-size:11.5px;color:var(--royal-600);font-weight:700;">${esc(t.date || "-")} (${esc(t.day || "-")}) &bull; ${esc(t.timing || "-")}</div>
+                  <strong>${esc(t.title || "-")}</strong>
+                  ${t.syllabus ? `<div style="font-size:11.5px;color:var(--slate-500);">${esc(t.syllabus)}</div>` : ""}
+                </div>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="btn btn-outline" style="padding:4px 8px;font-size:12px;" data-edit-tt="${i}">Edit</button>
+                  <button type="button" class="seq-btn" data-tt-up="${i}" ${i === 0 ? "disabled" : ""}>&uarr;</button>
+                  <button type="button" class="btn btn-rose" style="padding:4px 8px;font-size:12px;" data-del-tt="${i}">Del</button>
+                </div>
+              </div>
+            `).join("") || `<div style="font-size:12px;color:var(--slate-500);">No Time Table rows yet. Add your exam schedule below.</div>`}
+            <div class="grid-3">
+              <div class="field-group"><label class="field-label" for="ttDateInp">Date</label><input id="ttDateInp" placeholder="e.g. 25 Dec" /></div>
+              <div class="field-group"><label class="field-label" for="ttDayInp">Day</label><input id="ttDayInp" placeholder="e.g. Sun" /></div>
+              <div class="field-group"><label class="field-label" for="ttTimeInp">Timing</label><input id="ttTimeInp" placeholder="e.g. 10:00 AM" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field-group"><label class="field-label" for="ttTitleInp">Test Name</label><input id="ttTitleInp" placeholder="e.g. Full Mock Test 01" /></div>
+              <div class="field-group"><label class="field-label" for="ttSylInp">Syllabus / Topic</label><input id="ttSylInp" placeholder="e.g. CG History & Polity" /></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" id="addTtRowBtn">+ Add / Update Row</button>
+              <button type="button" class="btn btn-primary" id="saveTtLiveBtn">Save Time Table Live</button>
             </div>
 
             <h3 style="margin:6px 0 0;">Footer Social Media Handles</h3>
@@ -5598,7 +5935,10 @@
         const adminCrumbs = getPracticeFolderCrumbs(curAdminFolderId);
         const adminParentId = adminCrumbs.length > 1 ? adminCrumbs[adminCrumbs.length - 2].id : "";
         const subFoldersHere = allFolders.filter(f => (f.parentId || "") === curAdminFolderId);
-        const testsHere = state.catalog.practice.filter(p => (validIds.has(p.folderId) ? p.folderId : "") === curAdminFolderId);
+        const testsHere = state.catalog.practice.filter(p => !p.isCodeOnly && (validIds.has(p.folderId) ? p.folderId : "") === curAdminFolderId);
+        const publicAllPrac = state.catalog.practice.filter(p => !p.isCodeOnly);
+        const codeOnlyPrac = state.catalog.practice.filter(p => p.isCodeOnly);
+        const freeIdsSet = new Set((state.config.featuredFreeTestIds || []).slice(0, 5));
         const editingFolderObj = state.editingFolderId ? allFolders.find(f => f.id === state.editingFolderId) : null;
 
         const folderOptionsHtml = [
@@ -5633,6 +5973,7 @@
             <div style="flex:1;min-width:180px;">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span class="badge badge-blue">#${idx + 1}</span>
+                <span class="attempts-pill">${Number(state.testAttemptCounts[p.testId] || 0)} attempts</span>
                 <strong>${esc(p.title)}</strong>
               </div>
               <div style="font-size:12px;color:var(--slate-500);margin-top:3px;">${esc(p.subjectTag)} • ${p.questionCount} Qs • ${p.durationMinutes}m • +${p.marksCorrect}/${Number(p.marksNegative) > 0 ? `-${p.marksNegative}` : "0"} • <strong style="color:${p.jsonUrl ? "var(--emerald-600)" : "var(--amber-600)"};">${p.jsonUrl ? `GitHub` : "Firestore"}</strong></div>
@@ -5644,6 +5985,26 @@
               <button type="button" class="btn btn-outline" style="padding:6px 9px;font-size:12px;" data-copy-prac-test="${esc(p.testId)}">Test Link</button>
               <button type="button" class="btn btn-outline" style="padding:6px 9px;font-size:12px;" data-copy-prac-quiz="${esc(p.testId)}">Quiz Link</button>
               <button type="button" class="btn btn-wa" style="padding:6px 9px;font-size:12px;" data-wa-prac-link="${esc(p.testId)}">WA</button>
+              <button type="button" class="btn btn-outline" style="padding:6px 9px;font-size:12px;" data-edit-prac="${esc(p.testId)}">Edit</button>
+              <button type="button" class="btn btn-rose" style="padding:6px 9px;font-size:12px;" data-del-prac="${esc(p.testId)}">Delete</button>
+            </div>
+          </div>
+        `).join("");
+
+        const codeOnlyListHtml = codeOnlyPrac.map(p => `
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fffbeb;border-color:#fbbf24;">
+            <div style="flex:1;min-width:180px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="badge badge-amber mono">CODE: ${esc(p.accessCode)}</span>
+                <span class="attempts-pill">${Number(state.testAttemptCounts[p.testId] || 0)} attempts</span>
+                <strong>${esc(p.title)}</strong>
+              </div>
+              <div style="font-size:12px;color:var(--slate-500);margin-top:3px;">${esc(p.subjectTag)} • ${p.questionCount} Qs • ${p.durationMinutes}m • Hidden from folders (GitHub)</div>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn btn-outline" style="padding:6px 9px;font-size:12px;" data-copy-code="${esc(p.accessCode)}">Copy Code</button>
+              <button type="button" class="btn btn-wa" style="padding:6px 9px;font-size:12px;" data-wa-code="${esc(p.testId)}">WA</button>
+              <button type="button" class="btn btn-outline" style="padding:6px 9px;font-size:12px;" data-make-public="${esc(p.testId)}">Make Public</button>
               <button type="button" class="btn btn-outline" style="padding:6px 9px;font-size:12px;" data-edit-prac="${esc(p.testId)}">Edit</button>
               <button type="button" class="btn btn-rose" style="padding:6px 9px;font-size:12px;" data-del-prac="${esc(p.testId)}">Delete</button>
             </div>
@@ -5702,7 +6063,17 @@
 
           <div class="card stack">
             <h3 style="margin:0;">${state.editingPracticeId ? "Edit Practice Test" : "Upload Practice / Quiz Test (Up to 500 Questions)"}</h3>
-            <div class="field-group">
+            <div style="background:${state.editingPracticeCodeOnly ? "#fffbeb" : "#f8fafc"};border:1px solid ${state.editingPracticeCodeOnly ? "#f59e0b" : "var(--slate-200)"};border-radius:12px;padding:10px;">
+              <label class="switch-row" style="margin:0;">
+                <input type="checkbox" id="pracCodeOnlyChk" ${state.editingPracticeCodeOnly ? "checked" : ""} />
+                <span><strong>Code-Only Test (Hidden from Folders)</strong><br/><span style="font-size:11.5px;color:var(--slate-500);">Saved on GitHub • Students unlock via Telegram Code only</span></span>
+              </label>
+              <div id="pracCodeWrap" class="${state.editingPracticeCodeOnly ? "" : "hidden"}" style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+                <input id="pracAccessCode" placeholder="e.g. CG8K4P" value="${esc(state.editingPracticeAccessCode || "")}" style="text-transform:uppercase;flex:1;" />
+                <button type="button" class="btn btn-outline" id="genPracCodeBtn">Generate</button>
+              </div>
+            </div>
+            <div class="field-group" id="pracFolderWrap" class="${state.editingPracticeCodeOnly ? "hidden" : ""}">
               <label class="field-label">Target Library Folder (Android Folder Browser)</label>
               <input type="hidden" id="pracFolder" value="${esc(validIds.has(state.adminTargetFolderId) ? state.adminTargetFolderId : "")}" />
               <div id="pracFolderPickerMount" class="adm-folder-picker"></div>
@@ -5751,10 +6122,39 @@
             </div>
             <div style="display:flex;gap:8px;">
               ${state.editingPracticeId ? `<button class="btn btn-outline" id="cancelPracEditBtn">Cancel Edit</button>` : ""}
-              <button class="btn btn-primary" style="flex:1;" id="savePracBtn">${state.editingPracticeId ? "Update Practice Test" : (ghReady ? "Publish to GitHub Folder & Catalog (0-Read)" : "Publish to Firestore Library")}</button>
+              <button class="btn btn-primary" style="flex:1;" id="savePracBtn">${state.editingPracticeId ? "Update Practice Test" : (state.editingPracticeCodeOnly ? "Upload Code-Only Test to GitHub" : (ghReady ? "Publish to GitHub Folder & Catalog (0-Read)" : "Publish to Firestore Library"))}</button>
             </div>
           </div>
-          <h3 style="margin:4px 0;">Tests in "${esc(getPracticeFolderDisplayPath(curAdminFolderId))}" (${testsHere.length} / Total ${state.catalog.practice.length})</h3>
+
+          <div class="card stack" style="border-color:#93c5fd;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h3 style="margin:0;">&#11088; Home Free Tests (No Login Required)</h3>
+              <span class="badge badge-blue" id="freeTestsCountBadge">${freeIdsSet.size} / 5</span>
+            </div>
+            <div style="font-size:12px;color:var(--slate-500);">Choose up to 5 tests to display stylishly below Home instructions. Guests can attempt these without login; all other tests require login.</div>
+            <div style="display:grid;gap:6px;max-height:240px;overflow-y:auto;">
+              ${publicAllPrac.map(t => `
+                <label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--slate-200);border-radius:10px;cursor:pointer;">
+                  <input type="checkbox" class="free-test-chk" value="${esc(t.testId)}" ${freeIdsSet.has(t.testId) ? "checked" : ""} />
+                  <span style="flex:1;font-size:13px;font-weight:600;">${esc(t.title)}</span>
+                  <span class="attempts-pill">${Number(state.testAttemptCounts[t.testId] || 0)} attempts</span>
+                </label>
+              `).join("") || `<div style="font-size:12px;color:var(--slate-500);">Publish public practice tests first.</div>`}
+            </div>
+            <button type="button" class="btn btn-primary" id="saveFreeTestsBtn">Save Featured Free Tests (${freeIdsSet.size}/5)</button>
+          </div>
+
+          ${codeOnlyPrac.length ? `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h3 style="margin:4px 0;color:#b45309;">&#128274; Code-Only Hidden Tests (${codeOnlyPrac.length})</h3>
+            </div>
+            <div class="stack">${codeOnlyListHtml}</div>
+          ` : ""}
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3 style="margin:4px 0;">Tests in "${esc(getPracticeFolderDisplayPath(curAdminFolderId))}" (${testsHere.length} / Public ${publicAllPrac.length})</h3>
+            <button type="button" class="btn btn-outline" id="refreshStatsBtn" style="padding:6px 10px;font-size:12px;">&#8635; Refresh Attempt Stats</button>
+          </div>
           <div class="stack">${pracList || `<div class="card" style="font-size:13px;color:var(--slate-500);">No tests directly inside this folder yet.</div>`}</div>
         `;
       } else {
@@ -5764,6 +6164,7 @@
           <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
             <div>
               <span class="badge badge-blue">${esc(s.scheduleCategory || "DAILY")}</span>
+              <span class="attempts-pill">${Number(state.testAttemptCounts[s.testId] || 0)} attempts</span>
               <strong>${esc(s.title)}</strong> <span class="mono" style="color:var(--royal-600);">(${esc(s.testCode)})</span>
               ${s.jsonUrl ? `<span class="badge badge-green">GitHub 0-Read</span>` : ""}
               ${s.questionsCleaned ? `<span class="badge badge-amber">Questions Cleaned</span>` : ""}
@@ -6018,6 +6419,35 @@
             renderAdminTab();
           }
         });
+        el.querySelectorAll("[data-edit-ql]").forEach(b => b.onclick = () => {
+          const idx = Number(b.getAttribute("data-edit-ql"));
+          const q = (state.config.quickLinks || [])[idx];
+          if (!q) return;
+          openModal(`
+            <h3 style="margin:0 0 12px;">Edit Floating Button</h3>
+            <div class="stack" style="gap:10px;">
+              <div class="field-group"><label class="field-label" for="eqLabel">Button Name</label><input id="eqLabel" value="${esc(q.label)}" /></div>
+              <div class="field-group"><label class="field-label" for="eqUrl">External URL</label><input id="eqUrl" value="${esc(q.url)}" /></div>
+              <div class="field-group"><label class="field-label" for="eqIcon">Icon</label>
+                <select id="eqIcon">${QUICK_LINK_ICONS.map(opt => `<option value="${opt.key}" ${(q.icon || "dot") === opt.key ? "selected" : ""}>${esc(opt.label)}</option>`).join("")}</select>
+              </div>
+              <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button type="button" class="btn btn-outline" id="eqCancel">Cancel</button>
+                <button type="button" class="btn btn-primary" id="eqSave">Update Button</button>
+              </div>
+            </div>
+          `);
+          document.getElementById("eqCancel").onclick = closeModal;
+          document.getElementById("eqSave").onclick = () => {
+            const label = document.getElementById("eqLabel").value.trim();
+            const url = document.getElementById("eqUrl").value.trim();
+            const icon = document.getElementById("eqIcon").value || "dot";
+            if (!label || !url) return alert("Enter both Button Name and URL.");
+            state.config.quickLinks[idx] = { ...q, label, url, icon };
+            closeModal();
+            renderAdminTab();
+          };
+        });
         el.querySelectorAll("[data-del-ql]").forEach(b => b.onclick = () => {
           state.config.quickLinks.splice(Number(b.getAttribute("data-del-ql")), 1);
           renderAdminTab();
@@ -6031,6 +6461,67 @@
           state.config.quickLinks.push({ id: `ql_${Date.now()}`, label, url, icon: state.newQlIcon || "dot", orderIndex: state.config.quickLinks.length });
           state.newQlIcon = "dot";
           renderAdminTab();
+        };
+
+        // Time Table Editor wiring
+        const chkTt = document.getElementById("chkShowTimeTable");
+        if (chkTt) chkTt.onchange = () => { state.config.showTimeTableButton = chkTt.checked; };
+        const ttLblInp = document.getElementById("admTtBtnLabel");
+        if (ttLblInp) ttLblInp.oninput = () => { state.config.timeTableButtonLabel = ttLblInp.value; };
+        el.querySelectorAll("[data-edit-tt]").forEach(b => b.onclick = () => {
+          const idx = Number(b.getAttribute("data-edit-tt"));
+          const row = (state.config.timeTableEntries || [])[idx];
+          if (!row) return;
+          state.ttEditingId = row.id;
+          document.getElementById("ttDateInp").value = row.date || "";
+          document.getElementById("ttDayInp").value = row.day || "";
+          document.getElementById("ttTimeInp").value = row.timing || "";
+          document.getElementById("ttTitleInp").value = row.title || "";
+          document.getElementById("ttSylInp").value = row.syllabus || "";
+          document.getElementById("ttTitleInp").focus();
+        });
+        el.querySelectorAll("[data-tt-up]").forEach(b => b.onclick = () => {
+          const i = Number(b.getAttribute("data-tt-up"));
+          if (i > 0) {
+            const arr = state.config.timeTableEntries;
+            [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+            renderAdminTab();
+          }
+        });
+        el.querySelectorAll("[data-del-tt]").forEach(b => b.onclick = () => {
+          state.config.timeTableEntries.splice(Number(b.getAttribute("data-del-tt")), 1);
+          renderAdminTab();
+        });
+        const addTtBtn = document.getElementById("addTtRowBtn");
+        if (addTtBtn) addTtBtn.onclick = () => {
+          const date = document.getElementById("ttDateInp").value.trim();
+          const day = document.getElementById("ttDayInp").value.trim();
+          const timing = document.getElementById("ttTimeInp").value.trim();
+          const title = document.getElementById("ttTitleInp").value.trim();
+          const syllabus = document.getElementById("ttSylInp").value.trim();
+          if (!title) return showBanner("Enter Test Name for the Time Table row.");
+          state.config.timeTableEntries = state.config.timeTableEntries || [];
+          if (state.ttEditingId) {
+            state.config.timeTableEntries = state.config.timeTableEntries.map(r => r.id === state.ttEditingId ? { ...r, date, day, timing, title, syllabus } : r);
+            state.ttEditingId = null;
+          } else {
+            state.config.timeTableEntries.push({ id: `tt_${Date.now()}`, date, day, timing, title, syllabus, orderIndex: state.config.timeTableEntries.length });
+          }
+          renderAdminTab();
+        };
+        const saveTtBtn = document.getElementById("saveTtLiveBtn");
+        if (saveTtBtn) saveTtBtn.onclick = async () => {
+          saveTtBtn.disabled = true;
+          try {
+            state.config.showTimeTableButton = chkTt ? chkTt.checked : true;
+            state.config.timeTableButtonLabel = (ttLblInp?.value || "Time Table").trim() || "Time Table";
+            await saveConfigToFirestore();
+            showUploadSuccessDialog("Time Table Published!", "Your Home Time Table button and schedule table are now live for all students.");
+          } catch (err) {
+            alert("Failed to save Time Table: " + err.message);
+          } finally {
+            saveTtBtn.disabled = false;
+          }
         };
 
         el.querySelectorAll("[data-del-soc]").forEach(b => b.onclick = () => {
@@ -6513,11 +7004,85 @@
         document.getElementById("loadPracDemoBtn").onclick = () => {
           document.getElementById("pracJson").value = JSON.stringify(DEFAULT_SAMPLE_JSON, null, 2);
         };
+        const codeOnlyChk = document.getElementById("pracCodeOnlyChk");
+        if (codeOnlyChk) codeOnlyChk.onchange = () => {
+          state.editingPracticeCodeOnly = codeOnlyChk.checked;
+          if (codeOnlyChk.checked && !state.editingPracticeAccessCode) {
+            state.editingPracticeAccessCode = genShortAccessCode();
+          }
+          document.getElementById("pracCodeWrap")?.classList.toggle("hidden", !codeOnlyChk.checked);
+          document.getElementById("pracFolderWrap")?.classList.toggle("hidden", codeOnlyChk.checked);
+          const codeInp = document.getElementById("pracAccessCode");
+          if (codeInp && !codeInp.value && state.editingPracticeAccessCode) codeInp.value = state.editingPracticeAccessCode;
+        };
+        const genCodeBtn = document.getElementById("genPracCodeBtn");
+        if (genCodeBtn) genCodeBtn.onclick = () => {
+          const nc = genShortAccessCode();
+          state.editingPracticeAccessCode = nc;
+          const inp = document.getElementById("pracAccessCode");
+          if (inp) inp.value = nc;
+        };
+        const refreshStatsBtn = document.getElementById("refreshStatsBtn");
+        if (refreshStatsBtn) refreshStatsBtn.onclick = () => fetchTestStatsForAdmin(true);
+        const freeChecks = el.querySelectorAll(".free-test-chk");
+        freeChecks.forEach(chk => chk.onchange = () => {
+          const checked = [...freeChecks].filter(c => c.checked);
+          if (checked.length > 5) {
+            chk.checked = false;
+            return showBanner("You can select maximum 5 free tests for Home.");
+          }
+          const badge = document.getElementById("freeTestsCountBadge");
+          if (badge) badge.textContent = `${checked.length} / 5`;
+          const sb = document.getElementById("saveFreeTestsBtn");
+          if (sb) sb.textContent = `Save Featured Free Tests (${checked.length}/5)`;
+        });
+        const saveFreeBtn = document.getElementById("saveFreeTestsBtn");
+        if (saveFreeBtn) saveFreeBtn.onclick = async () => {
+          saveFreeBtn.disabled = true;
+          try {
+            state.config.featuredFreeTestIds = [...freeChecks].filter(c => c.checked).map(c => c.value).slice(0, 5);
+            await saveConfigToFirestore();
+            showUploadSuccessDialog("Free Mock Tests Updated!", `<strong>${state.config.featuredFreeTestIds.length} Free Test(s)</strong> will now appear stylishly below Home instructions with no login required.`);
+          } catch (err) {
+            alert("Failed to save free tests: " + err.message);
+          } finally {
+            saveFreeBtn.disabled = false;
+          }
+        };
+        el.querySelectorAll("[data-copy-code]").forEach(b => b.onclick = () => {
+          copyTextSafe(b.getAttribute("data-copy-code"), "Test Code copied!");
+        });
+        el.querySelectorAll("[data-wa-code]").forEach(b => b.onclick = () => {
+          const p = state.catalog.practice.find(x => x.testId === b.getAttribute("data-wa-code"));
+          if (!p) return;
+          const msg = `Attempt Test: ${p.title}\nEnter Code in Website/App: ${p.accessCode}\n(${p.questionCount} Qs • ${p.durationMinutes} min)`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+        });
+        el.querySelectorAll("[data-make-public]").forEach(b => b.onclick = async () => {
+          const p = state.catalog.practice.find(x => x.testId === b.getAttribute("data-make-public"));
+          if (!p) return;
+          if (!confirm(`Make "${p.title}" visible inside public Practice Folders?`)) return;
+          try {
+            const updated = { ...p, isCodeOnly: false, accessCode: "", updatedAt: serverTimestamp() };
+            delete updated.updatedMs;
+            await upsertCatalog("practice", p.testId, updated);
+            p.isCodeOnly = false;
+            p.accessCode = "";
+            writePortalCache();
+            await ghSyncPortalSnapshot("catalog");
+            showBanner(`Moved "${p.title}" to public Practice Folders.`);
+            renderAdminTab();
+          } catch (err) {
+            alert("Update failed: " + err.message);
+          }
+        });
         const cancelBtn = document.getElementById("cancelPracEditBtn");
         if (cancelBtn) cancelBtn.onclick = () => {
           state.editingPracticeId = null;
           state.editingPracticePath = "";
           state.editingPracticeCreatedAt = null;
+          state.editingPracticeCodeOnly = false;
+          state.editingPracticeAccessCode = "";
           renderAdminTab();
         };
         document.getElementById("savePracBtn").onclick = async () => {
@@ -6533,7 +7098,11 @@
             const limitedQuestions = parsed.questions.slice(0, 500);
             const isEdit = Boolean(state.editingPracticeId);
             const testId = state.editingPracticeId || `prac_${Date.now()}`;
-            const folderId = (document.getElementById("pracFolder")?.value || "").trim();
+            const isCodeOnly = Boolean(document.getElementById("pracCodeOnlyChk")?.checked);
+            const accessCode = isCodeOnly
+              ? ((document.getElementById("pracAccessCode")?.value || "").trim().toUpperCase() || genShortAccessCode())
+              : "";
+            const folderId = isCodeOnly ? "" : (document.getElementById("pracFolder")?.value || "").trim();
             const title = (document.getElementById("pracTitle").value.trim() || parsed.title).slice(0, 160);
             const subjectTag = (document.getElementById("pracSubj").value.trim() || "General Studies").slice(0, 80);
             const durInput = parseInt(document.getElementById("pracDur").value, 10);
@@ -6545,7 +7114,7 @@
 
             const cfg = ghGetConfig();
             if (ghIsConfigured(cfg)) {
-              const slugPath = getPracticeFolderSlugPath(folderId);
+              const slugPath = isCodeOnly ? "code-only" : getPracticeFolderSlugPath(folderId);
               const defaultGhPath = slugPath ? `tests/practice/${slugPath}/${testId}.json` : `tests/practice/${testId}.json`;
               const targetPath = (isEdit && state.editingPracticePath) ? state.editingPracticePath : defaultGhPath;
               const payloadJson = JSON.stringify({
@@ -6566,6 +7135,8 @@
                 await upsertCatalog("practice", testId, {
                   testId, title, subjectTag, folderId, durationMinutes, marksCorrect, marksNegative,
                   questionCount: limitedQuestions.length,
+                  isCodeOnly,
+                  accessCode,
                   storageProvider: "GITHUB",
                   githubPath: ghRes.githubPath,
                   jsonUrl: ghRes.rawUrl,
@@ -6576,7 +7147,7 @@
               }
               const localPrac = {
                 testId, title, subjectTag, folderId, durationMinutes, marksCorrect, marksNegative,
-                questionCount: limitedQuestions.length, storageProvider: "GITHUB",
+                questionCount: limitedQuestions.length, isCodeOnly, accessCode, storageProvider: "GITHUB",
                 githubPath: ghRes.githubPath, jsonUrl: ghRes.rawUrl, updatedMs: Date.now()
               };
               const nextPrac = state.catalog.practice.filter(x => x.testId !== testId);
@@ -6587,11 +7158,15 @@
               state.editingPracticeId = null;
               state.editingPracticePath = "";
               state.editingPracticeCreatedAt = null;
-              showBanner(`${isEdit ? "Updated" : "Published"} "${title}" to GitHub (${targetPath})!`);
+              state.editingPracticeCodeOnly = false;
+              state.editingPracticeAccessCode = "";
+              showBanner(isCodeOnly ? `Uploaded Code-Only "${title}" (Code: ${accessCode})!` : `${isEdit ? "Updated" : "Published"} "${title}" to GitHub!`);
               renderAdminTab();
               showUploadSuccessDialog(
-                `Practice Test ${isEdit ? "Updated" : "Uploaded"} to GitHub!`,
-                `<strong>${esc(title)}</strong> (${limitedQuestions.length} Qs) saved to:<br/><code>${esc(targetPath)}</code><br/>Catalog synced for <strong>0 Firebase reads</strong>.`
+                isCodeOnly ? "Code-Only Test Uploaded to GitHub!" : `Practice Test ${isEdit ? "Updated" : "Uploaded"} to GitHub!`,
+                isCodeOnly
+                  ? `<strong>${esc(title)}</strong> (${limitedQuestions.length} Qs) is hidden from folders.<br/>Share Code on Telegram: <strong class="mono" style="font-size:16px;color:var(--royal-600);">${esc(accessCode)}</strong>`
+                  : `<strong>${esc(title)}</strong> (${limitedQuestions.length} Qs) saved to:<br/><code>${esc(targetPath)}</code><br/>Catalog synced to GitHub.`
               );
             } else {
               const createdAtVal = (isEdit && state.editingPracticeCreatedAt) ? state.editingPracticeCreatedAt : serverTimestamp();
@@ -6613,6 +7188,8 @@
                 await upsertCatalog("practice", testId, {
                   testId, title, subjectTag, folderId, durationMinutes, marksCorrect, marksNegative,
                   questionCount: limitedQuestions.length,
+                  isCodeOnly,
+                  accessCode,
                   storageProvider: "FIRESTORE",
                   updatedAt: serverTimestamp()
                 });
@@ -6621,7 +7198,7 @@
               }
               const localPrac = {
                 testId, title, subjectTag, folderId, durationMinutes, marksCorrect, marksNegative,
-                questionCount: limitedQuestions.length, storageProvider: "FIRESTORE", updatedMs: Date.now()
+                questionCount: limitedQuestions.length, isCodeOnly, accessCode, storageProvider: "FIRESTORE", updatedMs: Date.now()
               };
               const nextPrac = state.catalog.practice.filter(x => x.testId !== testId);
               nextPrac.unshift(localPrac);
@@ -6630,7 +7207,9 @@
               state.editingPracticeId = null;
               state.editingPracticePath = "";
               state.editingPracticeCreatedAt = null;
-              showBanner(`${isEdit ? "Updated" : "Published"} practice test "${title}"!`);
+              state.editingPracticeCodeOnly = false;
+              state.editingPracticeAccessCode = "";
+              showBanner(isCodeOnly ? `Saved Code-Only "${title}" (Code: ${accessCode})!` : `${isEdit ? "Updated" : "Published"} practice test "${title}"!`);
               renderAdminTab();
             }
           } catch (err) {
@@ -6671,6 +7250,8 @@
           state.editingPracticeId = p.testId;
           state.editingPracticePath = p.githubPath || "";
           state.editingPracticeCreatedAt = null;
+          state.editingPracticeCodeOnly = Boolean(p.isCodeOnly);
+          state.editingPracticeAccessCode = p.accessCode || "";
           state.adminTargetFolderId = p.folderId || "";
           state.adminFpBrowseId = p.folderId || "";
           renderAdminTab();
@@ -7005,6 +7586,7 @@
       state.config.blocks.forEach((b, i) => b.orderIndex = i);
       state.config.socialLinks.forEach((s, i) => s.orderIndex = i);
       (state.config.quickLinks || []).forEach((q, i) => q.orderIndex = i);
+      (state.config.timeTableEntries || []).forEach((t, i) => t.orderIndex = i);
       (state.config.meritListLinks || []).forEach((m, i) => m.orderIndex = i);
       const rawBase = deriveGithubRawBase();
       if (rawBase) state.config.githubRawBase = rawBase;
@@ -7018,6 +7600,10 @@
         playStoreUrl: state.config.playStoreUrl || "",
         showQuickLinksBar: state.config.showQuickLinksBar !== false,
         quickLinks: state.config.quickLinks || [],
+        featuredFreeTestIds: (state.config.featuredFreeTestIds || []).slice(0, 5),
+        showTimeTableButton: state.config.showTimeTableButton !== false,
+        timeTableButtonLabel: String(state.config.timeTableButtonLabel || "Time Table").trim() || "Time Table",
+        timeTableEntries: state.config.timeTableEntries || [],
         blocks: state.config.blocks,
         socialLinks: state.config.socialLinks,
         meritListLinks: state.config.meritListLinks || [],
