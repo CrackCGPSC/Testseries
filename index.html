@@ -587,8 +587,7 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      overflow: visible;
     }
     .cbt-brand-sub.exam-active-title {
       display: inline-block;
@@ -697,16 +696,19 @@
       border-radius: 999px;
       line-height: 1.25;
     }
+    .cbt-lang-short { display: none; }
     @media (max-width: 600px) {
-      header.cbt-app-header { padding: 0.5rem 0.55rem; }
+      header.cbt-app-header { padding: 0.48rem 0.52rem; }
       .cbt-header-inner { gap: 5px; }
       .cbt-brand-area { gap: 6px; }
       .cbt-header-logo { width: 34px; height: 34px; }
       .cbt-brand-title { font-size: 1.02rem; }
       .cbt-brand-sub.exam-active-title { font-size: 0.62rem; padding: 2px 5px; line-height: 1.18; }
       .cbt-header-controls { gap: 4px; }
-      .cbt-lang-btn { padding: 3px 6px; font-size: 0.66rem; }
-      .cbt-timer-box { min-width: 66px; font-size: 0.7rem; padding: 3px 4px; }
+      .cbt-lang-full { display: none; }
+      .cbt-lang-short { display: inline; }
+      .cbt-lang-btn { padding: 3px 7px; font-size: 0.67rem; }
+      .cbt-timer-box { min-width: 0; width: 68px; font-size: 0.69rem; padding: 3px 3px; }
       .cbt-icon-btn { width: 30px; height: 30px; }
     }
 
@@ -1618,9 +1620,166 @@
       text-align: center;
     }
 
+    .quick-links-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .quick-links-bar::-webkit-scrollbar { display: none; }
+    .quick-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0b2854 0%, #1d4ed8 100%);
+      color: #fff;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .quick-link-pill:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(29, 78, 216, 0.28); }
+    .quick-link-pill .ql-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.24);
+    }
+    @keyframes newBadgePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 2px 8px rgba(225, 29, 72, 0.35); }
+      50% { transform: scale(1.05); box-shadow: 0 3px 12px rgba(245, 158, 11, 0.5); }
+    }
+    .new-test-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e11d48 0%, #f59e0b 100%);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      animation: newBadgePulse 1.8s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    .instr-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) { .instr-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .instr-stat-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+    .instr-stat-lbl { font-size: 10.5px; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.03em; }
+    .instr-stat-val { font-family: 'Outfit', 'JetBrains Mono', sans-serif; font-size: 14.5px; font-weight: 800; color: var(--navy-900); margin-top: 2px; }
+    .preset-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .preset-chip {
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .preset-chip:hover { border-color: var(--royal-600); color: var(--royal-600); background: var(--blue-50); }
+    .preset-chip.active { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+    .adm-folder-picker {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .adm-fp-selected {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      color: var(--navy-900);
+    }
+    .adm-fp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 7px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+    .adm-fp-tile {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+    .adm-fp-tile:hover { border-color: var(--royal-600); background: #f8fafc; }
+    .adm-fp-tile.selected { border-color: #16a34a; background: #ecfdf5; }
+    .seq-btn {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background: #fff;
+      color: var(--slate-700);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .seq-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .switch-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-900);
+      cursor: pointer;
+      user-select: none;
+    }
+    .switch-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--royal-600); }
+
     @media print {
       .no-print { display: none !important; }
       body { background: #fff; }
+      body.in-player { display: none !important; }
       .print-only { display: block !important; }
     }
   </style>
@@ -1847,6 +2006,8 @@
           { id: "soc_tg", appName: "Telegram", url: "https://t.me", orderIndex: 1 },
           { id: "soc_ig", appName: "Instagram", url: "https://instagram.com", orderIndex: 2 }
         ],
+        showQuickLinksBar: true,
+        quickLinks: [],
         meritListLinks: []
       },
       catalog: { scheduled: [], practice: [], practiceFolders: [] },
@@ -1855,6 +2016,8 @@
       studentTestsFolderId: "",
       studentFolderSearch: "",
       adminFolderId: "",
+      adminTargetFolderId: "",
+      adminFpBrowseId: "",
       editingFolderId: null,
       user: null,
       authResolved: false,
@@ -1916,31 +2079,40 @@
         }
       }, true);
     });
-    document.addEventListener("keydown", (e) => {
+    const handleScreenshotShortcut = (e) => {
       const k = String(e.key || "").toLowerCase();
       const ctrlOrMeta = e.ctrlKey || e.metaKey;
-      if (e.key === "PrintScreen") {
+      const isPrintScreen = e.key === "PrintScreen";
+      const isSnipCombo = (e.metaKey && e.shiftKey && ["3", "4", "5", "s"].includes(k)) ||
+                          (e.ctrlKey && e.shiftKey && k === "s");
+      if (isPrintScreen || isSnipCombo) {
         e.preventDefault();
         try { navigator.clipboard?.writeText(""); } catch (_) {}
         const shell = document.querySelector(".player-shell");
         if (shell) {
           shell.classList.add("privacy-blur");
-          setTimeout(() => shell.classList.remove("privacy-blur"), 1400);
+          setTimeout(() => shell.classList.remove("privacy-blur"), 1800);
         }
-        if (state.player && state.player.isScheduled && !state.player.submitted) {
-          triggerProctorSwitch("Screenshot attempt");
+        if (state.player && (state.player.isScheduled || state.player.mode === "TEST") && !state.player.submitted && !state.player.cancelled) {
+          triggerProctorSwitch("Screenshot attempt detected");
         } else {
           showBanner("Screenshots and screen capture are restricted.");
         }
-        return;
+        return true;
       }
       if (e.key === "F12" || (ctrlOrMeta && e.shiftKey && ["i", "j", "c"].includes(k)) || (ctrlOrMeta && ["u", "s", "p"].includes(k))) {
         e.preventDefault();
-        return;
+        return true;
       }
       if (ctrlOrMeta && ["c", "x", "a"].includes(k) && !isEditableTarget(e.target)) {
         e.preventDefault();
+        return true;
       }
+      return false;
+    };
+    document.addEventListener("keydown", handleScreenshotShortcut, true);
+    document.addEventListener("keyup", (e) => {
+      if (e.key === "PrintScreen") handleScreenshotShortcut(e);
     }, true);
 
     function loadLocalAttempts() {
@@ -2643,6 +2815,8 @@
         playStoreUrl: d.playStoreUrl || "",
         blocks: (d.blocks || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0)),
         socialLinks: (d.socialLinks || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0)),
+        showQuickLinksBar: d.showQuickLinksBar !== false,
+        quickLinks: (d.quickLinks || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0)),
         meritListLinks: (d.meritListLinks || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0))
       };
     }
@@ -2664,8 +2838,12 @@
       const prac = pracRaw.map(v => ({
         ...v,
         folderId: String(v.folderId || ""),
+        sortOrder: Number.isFinite(Number(v.sortOrder)) ? Number(v.sortOrder) : 999999,
         updatedMs: Number(v.updatedMs || toMillis(v.updatedAt))
-      })).sort((a, b) => b.updatedMs - a.updatedMs);
+      })).sort((a, b) => {
+        if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
+        return (b.updatedMs || 0) - (a.updatedMs || 0);
+      });
 
       const folders = fldRaw.map(v => ({
         id: v.id,
@@ -2677,6 +2855,42 @@
       })).sort((a, b) => (a.orderIndex - b.orderIndex) || a.name.localeCompare(b.name));
 
       state.catalog = { scheduled: sched, practice: prac, practiceFolders: folders };
+    }
+
+    const SEEN_TESTS_KEY = "crack_cgpsc_seen_tests_v1";
+    function getSeenTestIds() {
+      try {
+        const raw = localStorage.getItem(SEEN_TESTS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (_) { return new Set(); }
+    }
+    function markTestSeen(testId) {
+      if (!testId) return;
+      try {
+        const set = getSeenTestIds();
+        if (!set.has(testId)) {
+          set.add(testId);
+          localStorage.setItem(SEEN_TESTS_KEY, JSON.stringify([...set].slice(-300)));
+        }
+      } catch (_) {}
+    }
+    function computeLatestTestIds() {
+      const now = Date.now();
+      const fortnightMs = 14 * 24 * 60 * 60 * 1000;
+      const latest = new Set();
+      const pracSorted = [...(state.catalog.practice || [])].sort((a, b) => (b.updatedMs || 0) - (a.updatedMs || 0));
+      pracSorted.forEach((p, idx) => {
+        if (idx < 3 || (p.updatedMs && now - p.updatedMs <= fortnightMs)) latest.add(p.testId);
+      });
+      const schedSorted = [...(state.catalog.scheduled || [])].sort((a, b) => (b.windowStartMs || 0) - (a.windowStartMs || 0));
+      schedSorted.forEach((s, idx) => {
+        if (idx < 2 || (s.windowStartMs && now - s.windowStartMs <= fortnightMs)) latest.add(s.testId);
+      });
+      return latest;
+    }
+    function isTestNewForUser(testId, seenSet, latestSet) {
+      return Boolean(testId && latestSet.has(testId) && !seenSet.has(testId));
     }
 
     function readPortalCache() {
@@ -2707,6 +2921,7 @@
         })),
         practice: state.catalog.practice.map(p => ({
           testId: p.testId, title: p.title, subjectTag: p.subjectTag, folderId: p.folderId || "",
+          sortOrder: Number.isFinite(Number(p.sortOrder)) ? Number(p.sortOrder) : 999999,
           durationMinutes: p.durationMinutes, marksCorrect: p.marksCorrect, marksNegative: p.marksNegative,
           questionCount: p.questionCount, storageProvider: p.storageProvider || (p.jsonUrl ? "GITHUB" : "FIRESTORE"),
           githubPath: p.githubPath || "", jsonUrl: p.jsonUrl || "", updatedMs: p.updatedMs || Date.now()
@@ -3331,11 +3546,16 @@
     function openPreExamInstructionsModal(target) {
       const s = target.summary || null;
       const isSched = target.type !== "PRACTICE";
+      const modeName = isSched ? "TEST" : String(target.mode || "TEST").toUpperCase();
+      const isTestMode = modeName === "TEST";
       const now = Date.now();
       const title = s ? s.title : (target.code ? `Scheduled Exam (Code: ${target.code})` : "Scheduled Mock Exam");
-      const meta = s
-        ? `${s.questionCount || "?"} Qs • ${s.durationMinutes} Mins • +${s.marksCorrect} / -${s.marksNegative}`
-        : "Timed All-State Scheduled Exam";
+      const qCount = s?.questionCount || 0;
+      const durMin = s?.durationMinutes || (isSched ? 60 : 30);
+      const posMark = s?.marksCorrect ?? 2;
+      const negMark = s?.marksNegative ?? 0;
+      const totalMarks = qCount > 0 ? (qCount * posMark) : null;
+      const negLabel = Number(negMark) > 0 ? `-${negMark}` : "No Neg.";
       const windowNote = (s && s.windowStartMs && s.windowEndMs)
         ? `${fmtDate(s.windowStartMs)} &rarr; ${fmtDate(s.windowEndMs)}`
         : "";
@@ -3343,28 +3563,55 @@
       const isEnded = s && s.windowEndMs && now > s.windowEndMs;
       const canFreeGuestPractice = !isSched && !(state.user && state.profile) && !hasUsedGuestPractice();
 
+      if (s?.testId) markTestSeen(s.testId);
+
       const ctaLabel = !isSched
         ? ((state.user && state.profile)
-            ? "Start Practice Now"
+            ? `Start ${isTestMode ? "Test" : "Quiz"} Now`
             : (canFreeGuestPractice
-                ? "Start 1st Free Practice Now"
+                ? `Start 1st Free ${isTestMode ? "Test" : "Quiz"} Now`
                 : (!state.user ? "Sign In with Google &amp; Start" : "Complete 1-Time Registration &amp; Start")))
         : (!state.user
             ? "Sign In with Google &amp; Start"
-            : (!state.profile ? "Complete 1-Time Registration &amp; Start" : "I Agree &amp; Start Exam Now"));
+            : (!state.profile ? "Complete 1-Time Registration &amp; Start" : "I Agree &amp; Start Test Now"));
+
+      const statsGridHtml = `
+        <div class="instr-stats-grid">
+          <div class="instr-stat-box">
+            <div class="instr-stat-lbl">Questions</div>
+            <div class="instr-stat-val">${qCount > 0 ? `${qCount} Qs` : "Live Set"}</div>
+          </div>
+          <div class="instr-stat-box">
+            <div class="instr-stat-lbl">Time</div>
+            <div class="instr-stat-val">${durMin} Min</div>
+          </div>
+          <div class="instr-stat-box">
+            <div class="instr-stat-lbl">Total Marks</div>
+            <div class="instr-stat-val">${totalMarks !== null ? Number(totalMarks).toFixed(Number.isInteger(totalMarks) ? 0 : 1) : "Auto"}</div>
+          </div>
+          <div class="instr-stat-box">
+            <div class="instr-stat-lbl">Marking</div>
+            <div class="instr-stat-val" style="color:${Number(negMark) > 0 ? "var(--rose-600)" : "var(--emerald-600)"};">+${posMark} / ${negLabel}</div>
+          </div>
+        </div>
+      `;
+
+      const antiCheatRuleHtml = isTestMode
+        ? `<div class="instr-rule" style="background:var(--rose-50);border-color:#fda4af;color:#9f1239;"><span>&#9888;&#65039;</span><div><strong>Strict Anti-Cheat (Test Mode):</strong> Leaving the WebApp/tab or attempting a screenshot gives <strong>1 Warning</strong>. On the <strong>2nd violation</strong>, this test will <strong>automatically cancel &amp; restart from Question 1</strong>.</div></div>`
+        : "";
 
       const schedRulesHtml = isSched ? `
         <div class="stack" style="gap:8px;margin-bottom:14px;">
-          <div class="instr-rule"><span>1&#8419;</span><div><strong>Single-Attempt Policy:</strong> A registered student gets <strong>only 1 attempt</strong> for each Scheduled Exam. Once submitted, re-attempting is locked.</div></div>
-          <div class="instr-rule"><span>&#9888;&#65039;</span><div><strong>2-Strike Strict Proctoring:</strong> Leaving or switching the test tab/app gives <strong>1 Warning</strong>; on the <strong>2nd switch</strong>, the exam automatically cancels &amp; resets from Q1.</div></div>
-          <div class="instr-rule"><span>&#127942;</span><div><strong>Merit List Result:</strong> Your instant scorecard saves on your device immediately. The <strong>Official All-State Merit List PDF</strong> is published after the exam window ends on our Telegram channel &amp; Results tab.</div></div>
-          <div class="instr-rule"><span>&#128274;</span><div><strong>Registration:</strong> 1-time registration (Name, DOB, Mobile) provides your Roll Number before starting.</div></div>
+          <div class="instr-rule"><span>1&#8419;</span><div><strong>Single-Attempt Policy:</strong> Each registered student gets <strong>only 1 attempt</strong> for this Scheduled Exam. Once submitted, re-attempting is locked.</div></div>
+          ${antiCheatRuleHtml}
+          <div class="instr-rule"><span>&#127942;</span><div><strong>Merit List Result:</strong> Instant scorecard saves locally. Official All-State Merit List PDF is posted after the exam ends on Telegram &amp; Results tab.</div></div>
         </div>
       ` : `
         <div class="stack" style="gap:8px;margin-bottom:14px;">
+          ${antiCheatRuleHtml}
           ${canFreeGuestPractice
-            ? `<div class="instr-rule" style="background:var(--emerald-50);border-color:#a7f3d0;color:#065f46;"><span>&#127873;</span><div><strong>1st Practice Free Without Login:</strong> Try this Practice ${esc(target.mode)} right away! Next practice tests require free Google Sign-In &amp; 1-time registration.</div></div>`
-            : `<div class="instr-rule"><span>&#9989;</span><div><strong>Unlimited Practice (${esc(target.mode)} Mode):</strong> Practice freely! Scorecards save locally in your browser's <strong>My Results</strong> tab (0 Firebase reads).</div></div>`}
+            ? `<div class="instr-rule" style="background:var(--emerald-50);border-color:#a7f3d0;color:#065f46;"><span>&#127873;</span><div><strong>1st Practice Free Without Login:</strong> Try this Practice ${esc(modeName)} right away! Next practice tests require free Google Sign-In &amp; 1-time registration.</div></div>`
+            : `<div class="instr-rule"><span>&#9989;</span><div><strong>Practice ${esc(modeName)} Mode:</strong> ${isTestMode ? "Timer runs like the real CBT exam with full scorecard &amp; explanations at the end." : "See instant answer check &amp; explanation after each question."} Scorecards save locally in <strong>My Results</strong>.</div></div>`}
         </div>
       `;
 
@@ -3377,10 +3624,11 @@
 
       openModal(`
         <div class="instr-hero">
-          <div style="font-size:11px;font-weight:800;color:var(--amber-300);letter-spacing:.04em;">${isSched ? "OFFICIAL SCHEDULED CBT INSTRUCTIONS" : "PRACTICE TEST BRIEFING"}</div>
+          <div style="font-size:11px;font-weight:800;color:var(--amber-300);letter-spacing:.05em;text-transform:uppercase;">${isSched ? "OFFICIAL SCHEDULED TEST INSTRUCTIONS" : (isTestMode ? "PRACTICE TEST MODE INSTRUCTIONS" : "PRACTICE QUIZ BRIEFING")}</div>
           <h2 style="margin:4px 0 4px;font-size:18px;color:#fff;">${esc(title)}</h2>
-          <div style="font-size:12.5px;color:#dbeafe;">${meta}${windowNote ? ` • ${windowNote}` : ""}</div>
+          <div style="font-size:12px;color:#dbeafe;">${s?.subjectTag ? `${esc(s.subjectTag)} • ` : ""}Mode: <strong>${esc(modeName)}</strong>${windowNote ? ` • ${windowNote}` : ""}</div>
         </div>
+        ${statsGridHtml}
         ${statusBanner}
         ${schedRulesHtml}
         <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
@@ -3688,14 +3936,15 @@
           </div>
         `;
       }
+      const isNew = isTestNewForUser(s.testId, getSeenTestIds(), computeLatestTestIds());
       return `
         <div class="card stack ${isSliderCard ? "sched-slide-card" : ""}" style="gap:10px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-            <div style="display:flex;gap:6px;align-items:center;">${badge}<span class="badge badge-blue">${esc(cat)}</span></div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${badge}<span class="badge badge-blue">${esc(cat)}</span>${isNew ? `<span class="new-test-badge">&#10024; NEW</span>` : ""}</div>
             <span class="mono" style="font-size:11.5px;font-weight:700;color:var(--royal-600);">CODE: ${esc(s.testCode)}</span>
           </div>
           <h3 style="margin:0;font-size:15.5px;">${esc(s.title)}</h3>
-          <div style="font-size:12px;color:var(--slate-500);">${s.questionCount} Qs &bull; ${s.durationMinutes} Mins &bull; +${s.marksCorrect} / -${s.marksNegative}</div>
+          <div style="font-size:12px;color:var(--slate-500);">${s.questionCount} Qs &bull; ${s.durationMinutes} Mins &bull; +${s.marksCorrect} / ${Number(s.marksNegative) > 0 ? `-${s.marksNegative}` : "No Neg."}</div>
           <div style="font-size:12px;color:var(--slate-500);">${fmtDate(s.windowStartMs)} &rarr; ${fmtDate(s.windowEndMs)}</div>
           ${actionHtml}
         </div>
@@ -3958,14 +4207,19 @@
     }
 
     function renderPracticeCardHtml(p) {
+      const isNew = isTestNewForUser(p.testId, getSeenTestIds(), computeLatestTestIds());
+      const negText = Number(p.marksNegative) > 0 ? `-${p.marksNegative}` : "No Neg.";
       return `
         <div class="card stack" style="gap:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge badge-blue">${esc(p.subjectTag)}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="badge badge-blue">${esc(p.subjectTag)}</span>
+              ${isNew ? `<span class="new-test-badge">&#10024; NEW</span>` : ""}
+            </div>
             <span class="mono" style="font-size:12px;color:var(--slate-500);">${p.questionCount} Qs • ${p.durationMinutes}m</span>
           </div>
           <h3 style="margin:0;">${esc(p.title)}</h3>
-          <div style="font-size:12px;color:var(--slate-500);">Marking: +${p.marksCorrect} / -${p.marksNegative} • Select mode before start:</div>
+          <div style="font-size:12px;color:var(--slate-500);">Marking: +${p.marksCorrect} / ${negText} • Select mode before start:</div>
           <div style="display:flex;gap:8px;">
             <button class="btn btn-primary" style="flex:1;" data-play-prac="${esc(p.testId)}" data-mode="TEST">Test Mode</button>
             <button class="btn btn-purple" style="flex:1;" data-play-prac="${esc(p.testId)}" data-mode="QUIZ">Quiz Mode</button>
@@ -4073,13 +4327,36 @@
       });
       rootEl.querySelectorAll("[data-play-prac]").forEach(btn => {
         btn.onclick = () => {
-          gateAction({ type: "PRACTICE", testId: btn.getAttribute("data-play-prac"), mode: btn.getAttribute("data-mode") });
+          const p = state.catalog.practice.find(x => x.testId === btn.getAttribute("data-play-prac"));
+          const mode = btn.getAttribute("data-mode") || "TEST";
+          if (p) {
+            openPreExamInstructionsModal({ type: "PRACTICE", summary: p, mode });
+          }
         };
       });
     }
 
+    function renderFloatingQuickLinksHtml() {
+      if (state.config.showQuickLinksBar === false) return "";
+      const links = (state.config.quickLinks || []).filter(l => l && l.label && l.url);
+      if (!links.length) return "";
+      const normUrl = (u) => /^https?:\/\//i.test(u) ? u : `https://${u}`;
+      return `
+        <div class="quick-links-bar" aria-label="Quick External Links">
+          ${links.map(l => `
+            <a class="quick-link-pill" href="${esc(normUrl(l.url))}" target="_blank" rel="noopener noreferrer">
+              <span class="ql-dot"></span>
+              <span>${esc(l.label)}</span>
+              <span style="opacity:0.82;font-size:11px;">&#8599;</span>
+            </a>
+          `).join("")}
+        </div>
+      `;
+    }
+
     function renderHomeTab() {
       const el = document.getElementById("tabHOME");
+      const quickLinksHtml = renderFloatingQuickLinksHtml();
       const blocksHtml = state.config.blocks.filter(b => b.visible !== false).map(renderCmsBlockHtml).join("");
       const schedList = state.catalog.scheduled;
       const hasPracOrFolders = (state.catalog.practice.length > 0 || (state.catalog.practiceFolders || []).length > 0);
@@ -4087,6 +4364,7 @@
       const meritTableHtml = renderMeritLinksTableHtml(false);
 
       el.innerHTML = `
+        ${quickLinksHtml}
         <div class="cms-grid">${blocksHtml}</div>
         <div class="card">
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
@@ -4345,7 +4623,8 @@
 
     function triggerProctorSwitch(reason = "Switched window/tab") {
       const p = state.player;
-      if (!p || !p.isScheduled || p.submitted || p.cancelled) return;
+      const isTestProctored = p && (p.isScheduled || p.mode === "TEST");
+      if (!isTestProctored || p.submitted || p.cancelled) return;
       const now = Date.now();
       if (now < (p.ignoreBlurUntilMs || 0) || p.proctorModalOpen) return;
       if (now - (p.lastBlurAtMs || 0) < 950) return;
@@ -4358,33 +4637,33 @@
         openModal(`
           <div style="text-align:center;padding:6px 4px;">
             <div style="width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:var(--amber-100);color:var(--amber-600);display:flex;align-items:center;justify-content:center;font-size:24px;">&#9888;&#65039;</div>
-            <h2 style="margin:0 0 8px;color:var(--rose-600);">Proctoring Warning #1 of 2</h2>
+            <h2 style="margin:0 0 8px;color:var(--rose-600);">Anti-Cheat Warning #1 of 2</h2>
             <p style="font-size:13.5px;color:var(--slate-700);line-height:1.6;margin:0 0 12px;">
-              You switched away from the active exam (${esc(reason)}). This activity is logged (<strong>Switches: 1 / 2</strong>).<br/><br/>
-              <strong style="color:var(--rose-600);">Final Warning:</strong> If you leave, switch tabs/apps, or trigger an overlay <strong>1 MORE time</strong>, this test will <strong>automatically cancel &amp; exit</strong> and you must restart from Question 1!
+              <strong>${esc(reason)}</strong> during Test Mode! This violation is recorded (<strong>Warning: 1 / 2</strong>).<br/><br/>
+              <strong style="color:var(--rose-600);">Final Warning:</strong> If you leave the WebApp/tab OR try to take a screenshot <strong>1 MORE time</strong>, this test will <strong>automatically cancel &amp; reset</strong> and you will have to <strong>start again from Question 1</strong>!
             </p>
-            <button type="button" class="btn btn-navy" id="proctorAckBtn" style="width:100%;">I Understand — Return to Exam</button>
+            <button type="button" class="btn btn-navy" id="proctorAckBtn" style="width:100%;">I Understand — Return to Test</button>
           </div>
         `, false, true);
         document.getElementById("proctorAckBtn").onclick = () => {
           closeModal();
-          if (state.player && state.player.isScheduled) {
+          if (state.player && (state.player.isScheduled || state.player.mode === "TEST")) {
             document.documentElement.requestFullscreen?.().catch(() => {});
           }
         };
       } else {
         p.cancelled = true;
         closeModal();
-        exitPlayerToPortal();
+        exitPlayerToPortal(true);
         openModal(`
           <div style="text-align:center;padding:6px 4px;">
             <div style="width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:var(--rose-50);color:var(--rose-600);display:flex;align-items:center;justify-content:center;font-size:24px;">&#128683;</div>
             <h2 style="margin:0 0 8px;color:var(--rose-600);">Test Automatically Cancelled</h2>
             <p style="font-size:13.5px;color:var(--slate-700);line-height:1.6;margin:0 0 14px;">
-              A <strong>2nd tab/app switch</strong> was detected during your scheduled test. As warned, the exam session has been <strong>automatically cancelled</strong> and unsaved responses were cleared.<br/><br/>
-              You will need to <strong>restart the test from Question 1</strong>.
+              A <strong>2nd violation</strong> (${esc(reason)}) was detected during Test Mode. As warned, your active session has been <strong>automatically cancelled</strong> and responses were cleared.<br/><br/>
+              Please <strong>start the test again from Question 1</strong>.
             </p>
-            <button type="button" class="btn btn-rose" id="proctorCancelledOkBtn" style="min-width:140px;">Back to Portal</button>
+            <button type="button" class="btn btn-rose" id="proctorCancelledOkBtn" style="min-width:140px;">Back to Home</button>
           </div>
         `);
         document.getElementById("proctorCancelledOkBtn").onclick = closeModal;
@@ -4392,6 +4671,7 @@
     }
 
     function startExamPlayer(session) {
+      if (session.testId && !String(session.testId).startsWith("local_")) markTestSeen(session.testId);
       state.player = {
         ...session,
         idx: 0,
@@ -4411,7 +4691,7 @@
       document.getElementById("viewPortal").classList.add("hidden");
       document.getElementById("viewPlayer").classList.remove("hidden");
       pushAppHistory("PLAYER");
-      if (session.isScheduled) {
+      if (session.isScheduled || session.mode === "TEST") {
         document.documentElement.requestFullscreen?.().catch(() => {});
       }
       renderPlayer();
@@ -4430,13 +4710,13 @@
     }
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && state.player && state.player.isScheduled && !state.player.submitted) {
-        triggerProctorSwitch("Tab/App switched");
+      if (document.hidden && state.player && (state.player.isScheduled || state.player.mode === "TEST") && !state.player.submitted) {
+        triggerProctorSwitch("Left the WebApp / switched tab");
       }
     });
     window.addEventListener("blur", () => {
-      if (state.player && state.player.isScheduled && !state.player.submitted) {
-        triggerProctorSwitch("Window focus lost / overlay");
+      if (state.player && (state.player.isScheduled || state.player.mode === "TEST") && !state.player.submitted) {
+        triggerProctorSwitch("Window focus lost / overlay detected");
       }
     });
 
@@ -4602,14 +4882,14 @@
                 <div class="cbt-brand-text-col">
                   <div class="cbt-brand-title">${esc(brandLabel)}</div>
                   <div class="cbt-brand-sub exam-active-title" style="font-size:${subFs};">
-                    ${esc(p.title)}${p.isScheduled && p.warnings > 0 ? `<span class="cbt-proctor-chip">Switches ${p.warnings}/2</span>` : ""}
+                    ${esc(p.title)}${(p.isScheduled || p.mode === "TEST") && p.warnings > 0 ? `<span class="cbt-proctor-chip">Warn ${p.warnings}/2</span>` : ""}
                   </div>
                 </div>
               </div>
               <div class="cbt-header-controls">
                 <div class="cbt-lang-pill" role="group" aria-label="Question Language">
-                  <button type="button" id="langEnBtn" class="cbt-lang-btn ${!isHi ? "active" : ""}">English</button>
-                  <button type="button" id="langHiBtn" class="cbt-lang-btn ${isHi ? "active" : ""}">हिन्दी</button>
+                  <button type="button" id="langEnBtn" class="cbt-lang-btn ${!isHi ? "active" : ""}"><span class="lang-full cbt-lang-full">English</span><span class="cbt-lang-short">EN</span></button>
+                  <button type="button" id="langHiBtn" class="cbt-lang-btn ${isHi ? "active" : ""}"><span class="lang-full cbt-lang-full">हिन्दी</span><span class="cbt-lang-short">हि</span></button>
                 </div>
                 <div class="cbt-timer-box ${isQuiz && !p.durationMinutes ? "quiz-badge" : ""}" id="timerBox">${timerContent}</div>
                 <button type="button" class="cbt-icon-btn palette-toggle-btn" id="togglePaletteBtn" title="Question Palette" aria-label="Question Palette">
@@ -4944,6 +5224,20 @@
             <button class="btn btn-rose" style="padding:6px 10px;" data-del-soc="${i}">Remove</button>
           </div>
         `).join("");
+        const qlList = state.config.quickLinks || [];
+        const quickLinksAdmHtml = qlList.map((q, i) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--slate-200);flex-wrap:wrap;">
+            <div style="min-width:140px;flex:1;">
+              <strong>${esc(q.label)}</strong>
+              <div style="font-size:11.5px;color:var(--royal-600);word-break:break-all;">${esc(q.url)}</div>
+            </div>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <button type="button" class="seq-btn" data-ql-up="${i}" ${i === 0 ? "disabled" : ""} title="Move Left">&uarr;</button>
+              <button type="button" class="seq-btn" data-ql-dn="${i}" ${i === qlList.length - 1 ? "disabled" : ""} title="Move Right">&darr;</button>
+              <button type="button" class="btn btn-rose" style="padding:5px 9px;font-size:12px;" data-del-ql="${i}">Remove</button>
+            </div>
+          </div>
+        `).join("");
         bodyHtml = `
           <div class="card stack">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -5011,6 +5305,24 @@
                 <button class="btn btn-outline" type="button" id="uploadLogoGhBtn">Upload Logo to GitHub</button>
               </div>
             </div>
+            <h3 style="margin:6px 0 0;">Home Floating External Link Buttons</h3>
+            <label class="switch-row">
+              <input type="checkbox" id="chkShowQuickLinks" ${state.config.showQuickLinksBar !== false ? "checked" : ""} />
+              <span>Show Floating Link Buttons Bar right below Home Header</span>
+            </label>
+            ${quickLinksAdmHtml || `<div style="font-size:12px;color:var(--slate-500);">No floating link buttons added yet. Add as many as you need below.</div>`}
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
+              <div class="field-group" style="flex:1;min-width:150px;">
+                <label class="field-label" for="newQlText">Button Text</label>
+                <input id="newQlText" placeholder="e.g. Join Telegram, Syllabus PDF" />
+              </div>
+              <div class="field-group" style="flex:1.5;min-width:200px;">
+                <label class="field-label" for="newQlUrl">External Website URL</label>
+                <input id="newQlUrl" placeholder="https://..." />
+              </div>
+              <button class="btn btn-primary" type="button" id="addQlBtn" style="height:42px;">+ Add Button</button>
+            </div>
+
             <h3 style="margin:6px 0 0;">Footer Social Media Handles</h3>
             ${socialsHtml}
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
@@ -5202,18 +5514,24 @@
           `;
         }).join("");
 
-        const pracList = testsHere.map(p => `
+        const pracList = testsHere.map((p, idx) => `
           <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <div>
-              <strong>${esc(p.title)}</strong>
-              <div style="font-size:12px;color:var(--slate-500);">${esc(p.subjectTag)} • ${p.questionCount} Qs • ${p.durationMinutes}m • <strong style="color:${p.jsonUrl ? "var(--emerald-600)" : "var(--amber-600)"};">${p.jsonUrl ? `GitHub (${esc(p.githubPath || "0-Read")})` : "Firestore"}</strong></div>
+            <div style="flex:1;min-width:180px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="badge badge-blue">#${idx + 1}</span>
+                <strong>${esc(p.title)}</strong>
+              </div>
+              <div style="font-size:12px;color:var(--slate-500);margin-top:3px;">${esc(p.subjectTag)} • ${p.questionCount} Qs • ${p.durationMinutes}m • +${p.marksCorrect}/${Number(p.marksNegative) > 0 ? `-${p.marksNegative}` : "0"} • <strong style="color:${p.jsonUrl ? "var(--emerald-600)" : "var(--amber-600)"};">${p.jsonUrl ? `GitHub` : "Firestore"}</strong></div>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="btn btn-outline" data-copy-prac-test="${esc(p.testId)}">Test Link</button>
-              <button class="btn btn-outline" data-copy-prac-quiz="${esc(p.testId)}">Quiz Link</button>
-              <button class="btn btn-wa" data-wa-prac-link="${esc(p.testId)}">WhatsApp</button>
-              <button class="btn btn-outline" data-edit-prac="${esc(p.testId)}">Edit</button>
-              <button class="btn btn-rose" data-del-prac="${esc(p.testId)}">Delete</button>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="seq-btn" data-prac-up="${esc(p.testId)}" ${idx === 0 ? "disabled" : ""} title="Move Up">&uarr;</button>
+              <button type="button" class="seq-btn" data-prac-dn="${esc(p.testId)}" ${idx === testsHere.length - 1 ? "disabled" : ""} title="Move Down">&darr;</button>
+              <button type="button" class="btn btn-outline" style="padding:6px 9px;font-size:12px;" data-move-prac="${esc(p.testId)}">Move</button>
+              <button type="button" class="btn btn-outline" style="padding:6px 9px;font-size:12px;" data-copy-prac-test="${esc(p.testId)}">Test Link</button>
+              <button type="button" class="btn btn-outline" style="padding:6px 9px;font-size:12px;" data-copy-prac-quiz="${esc(p.testId)}">Quiz Link</button>
+              <button type="button" class="btn btn-wa" style="padding:6px 9px;font-size:12px;" data-wa-prac-link="${esc(p.testId)}">WA</button>
+              <button type="button" class="btn btn-outline" style="padding:6px 9px;font-size:12px;" data-edit-prac="${esc(p.testId)}">Edit</button>
+              <button type="button" class="btn btn-rose" style="padding:6px 9px;font-size:12px;" data-del-prac="${esc(p.testId)}">Delete</button>
             </div>
           </div>
         `).join("");
@@ -5271,8 +5589,9 @@
           <div class="card stack">
             <h3 style="margin:0;">${state.editingPracticeId ? "Edit Practice Test" : "Upload Practice / Quiz Test (Up to 500 Questions)"}</h3>
             <div class="field-group">
-              <label class="field-label" for="pracFolder">Target Library Folder</label>
-              <select id="pracFolder">${folderOptionsHtml}</select>
+              <label class="field-label">Target Library Folder (Android Folder Browser)</label>
+              <input type="hidden" id="pracFolder" value="${esc(validIds.has(state.adminTargetFolderId) ? state.adminTargetFolderId : "")}" />
+              <div id="pracFolderPickerMount" class="adm-folder-picker"></div>
             </div>
             <div class="field-group">
               <label class="field-label" for="pracTitle">Practice Test Title</label>
@@ -5286,14 +5605,23 @@
               <div class="field-group">
                 <label class="field-label" for="pracDur">Duration (Minutes)</label>
                 <input id="pracDur" type="number" min="1" value="30" placeholder="30" />
+                <div class="preset-chip-row" data-preset-for="pracDur">
+                  ${[30, 60, 90, 120, 150].map(v => `<button type="button" class="preset-chip" data-pval="${v}">${v}m</button>`).join("")}
+                </div>
               </div>
               <div class="field-group">
                 <label class="field-label" for="pracPos">Marks Per Correct (+)</label>
-                <input id="pracPos" type="number" step="0.01" value="2.0" placeholder="2.0" />
+                <input id="pracPos" type="number" step="0.01" value="2" placeholder="2" />
+                <div class="preset-chip-row" data-preset-for="pracPos">
+                  ${[1, 2, 3, 4].map(v => `<button type="button" class="preset-chip" data-pval="${v}">+${v}</button>`).join("")}
+                </div>
               </div>
               <div class="field-group">
                 <label class="field-label" for="pracNeg">Negative Marking (-)</label>
                 <input id="pracNeg" type="number" step="0.01" value="0.66" placeholder="0.66" />
+                <div class="preset-chip-row" data-preset-for="pracNeg">
+                  ${[[0, "No Neg"], [0.25, "1/4 (0.25)"], [0.33, "1/3 (0.33)"], [0.5, "1/2 (0.50)"], [0.66, "2/3 (0.66)"], [1, "1.0"]].map(([v, l]) => `<button type="button" class="preset-chip" data-pval="${v}">${l}</button>`).join("")}
+                </div>
               </div>
             </div>
             <div class="field-group">
@@ -5373,14 +5701,23 @@
               <div class="field-group">
                 <label class="field-label" for="scDur">Duration (Minutes)</label>
                 <input id="scDur" type="number" min="1" value="60" placeholder="60" />
+                <div class="preset-chip-row" data-preset-for="scDur">
+                  ${[30, 60, 90, 120, 150].map(v => `<button type="button" class="preset-chip" data-pval="${v}">${v}m</button>`).join("")}
+                </div>
               </div>
               <div class="field-group">
                 <label class="field-label" for="scPos">Marks Per Correct (+)</label>
-                <input id="scPos" type="number" step="0.01" value="2.0" placeholder="2.0" />
+                <input id="scPos" type="number" step="0.01" value="2" placeholder="2" />
+                <div class="preset-chip-row" data-preset-for="scPos">
+                  ${[1, 2, 3, 4].map(v => `<button type="button" class="preset-chip" data-pval="${v}">+${v}</button>`).join("")}
+                </div>
               </div>
               <div class="field-group">
                 <label class="field-label" for="scNeg">Negative Marking (-)</label>
                 <input id="scNeg" type="number" step="0.01" value="0.66" placeholder="0.66" />
+                <div class="preset-chip-row" data-preset-for="scNeg">
+                  ${[[0, "No Neg"], [0.25, "1/4 (0.25)"], [0.33, "1/3 (0.33)"], [0.5, "1/2 (0.50)"], [0.66, "2/3 (0.66)"], [1, "1.0"]].map(([v, l]) => `<button type="button" class="preset-chip" data-pval="${v}">${l}</button>`).join("")}
+                </div>
               </div>
             </div>
             <div class="grid-2">
@@ -5534,6 +5871,36 @@
           if (f) handleLogoUpload(f);
         };
 
+        const chkQl = document.getElementById("chkShowQuickLinks");
+        if (chkQl) chkQl.onchange = () => { state.config.showQuickLinksBar = chkQl.checked; };
+        el.querySelectorAll("[data-ql-up]").forEach(b => b.onclick = () => {
+          const i = Number(b.getAttribute("data-ql-up"));
+          if (i > 0) {
+            [state.config.quickLinks[i - 1], state.config.quickLinks[i]] = [state.config.quickLinks[i], state.config.quickLinks[i - 1]];
+            renderAdminTab();
+          }
+        });
+        el.querySelectorAll("[data-ql-dn]").forEach(b => b.onclick = () => {
+          const i = Number(b.getAttribute("data-ql-dn"));
+          if (i < state.config.quickLinks.length - 1) {
+            [state.config.quickLinks[i + 1], state.config.quickLinks[i]] = [state.config.quickLinks[i], state.config.quickLinks[i + 1]];
+            renderAdminTab();
+          }
+        });
+        el.querySelectorAll("[data-del-ql]").forEach(b => b.onclick = () => {
+          state.config.quickLinks.splice(Number(b.getAttribute("data-del-ql")), 1);
+          renderAdminTab();
+        });
+        const addQlBtn = document.getElementById("addQlBtn");
+        if (addQlBtn) addQlBtn.onclick = () => {
+          const label = document.getElementById("newQlText").value.trim();
+          const url = document.getElementById("newQlUrl").value.trim();
+          if (!label || !url) return showBanner("Enter both Button Text and URL.");
+          state.config.quickLinks = state.config.quickLinks || [];
+          state.config.quickLinks.push({ id: `ql_${Date.now()}`, label, url, orderIndex: state.config.quickLinks.length });
+          renderAdminTab();
+        };
+
         el.querySelectorAll("[data-del-soc]").forEach(b => b.onclick = () => {
           state.config.socialLinks.splice(Number(b.getAttribute("data-del-soc")), 1);
           renderAdminTab();
@@ -5554,6 +5921,7 @@
             state.config.resolvedLogoUrl = toDriveImage(state.config.logoDriveUrl);
             state.config.apkDownloadUrl = document.getElementById("admApkUrl").value.trim();
             state.config.playStoreUrl = document.getElementById("admPlayUrl").value.trim();
+            if (chkQl) state.config.showQuickLinksBar = chkQl.checked;
             await saveConfigToFirestore();
           } catch (err) {
             alert("Save Branding failed [Step: portalData/dashboardConfig]: " + err.message);
@@ -5856,6 +6224,156 @@
           };
         });
 
+        const wirePresetChips = (root) => {
+          root.querySelectorAll("[data-preset-for]").forEach(row => {
+            const inpId = row.getAttribute("data-preset-for");
+            const inp = document.getElementById(inpId);
+            if (!inp) return;
+            const syncActive = () => {
+              const cur = Number(inp.value);
+              row.querySelectorAll("[data-pval]").forEach(ch => {
+                ch.classList.toggle("active", Math.abs(Number(ch.getAttribute("data-pval")) - cur) < 0.005);
+              });
+            };
+            row.querySelectorAll("[data-pval]").forEach(ch => {
+              ch.onclick = () => {
+                inp.value = ch.getAttribute("data-pval");
+                syncActive();
+              };
+            });
+            inp.addEventListener("input", syncActive);
+            syncActive();
+          });
+        };
+        wirePresetChips(el);
+
+        const renderAndroidFolderPicker = (mountEl, selectedId, browseId, onSelect, onBrowse) => {
+          if (!mountEl) return;
+          const allF = state.catalog.practiceFolders || [];
+          const validF = new Set(allF.map(f => f.id));
+          const safeBrowse = validF.has(browseId) ? browseId : "";
+          const safeSel = validF.has(selectedId) ? selectedId : "";
+          const crumbs = getPracticeFolderCrumbs(safeBrowse);
+          const parentId = crumbs.length > 1 ? crumbs[crumbs.length - 2].id : "";
+          const children = allF.filter(f => (f.parentId || "") === safeBrowse);
+          mountEl.innerHTML = `
+            <div class="adm-fp-selected">
+              <span><strong>Selected:</strong> &#128193; ${esc(getPracticeFolderDisplayPath(safeSel))}</span>
+              <button type="button" class="btn ${safeSel === safeBrowse ? "btn-emerald" : "btn-primary"}" data-fp-pick-here style="padding:5px 10px;font-size:11.5px;">
+                ${safeSel === safeBrowse ? "&#10003; Selected Here" : "Select This Folder"}
+              </button>
+            </div>
+            <div class="fm-toolbar" style="padding:5px 8px;">
+              ${safeBrowse ? `<button type="button" class="fm-back-btn" data-fp-nav="${esc(parentId)}" title="Up" style="width:28px;height:28px;">&larr;</button>` : ""}
+              <div class="fm-crumbs">
+                <button type="button" class="fm-crumb ${safeBrowse === "" ? "active" : ""}" data-fp-nav="">Root</button>
+                ${crumbs.map((c, idx) => `<span class="fm-crumb-sep">&rsaquo;</span><button type="button" class="fm-crumb ${idx === crumbs.length - 1 ? "active" : ""}" data-fp-nav="${esc(c.id)}">${esc(c.name)}</button>`).join("")}
+              </div>
+            </div>
+            <div class="adm-fp-grid">
+              ${children.map(f => `
+                <button type="button" class="adm-fp-tile ${safeSel === f.id ? "selected" : ""}" data-fp-nav="${esc(f.id)}">
+                  <span style="width:24px;height:20px;display:inline-flex;flex-shrink:0;">${androidFolderSvgHtml(f.colorKey)}</span>
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(f.name)}</span>
+                </button>
+              `).join("") || `<div style="font-size:12px;color:var(--slate-500);padding:6px;">No subfolders here. Tap "Select This Folder" above to use <strong>${esc(getPracticeFolderDisplayPath(safeBrowse))}</strong>.</div>`}
+            </div>
+          `;
+          mountEl.querySelectorAll("[data-fp-nav]").forEach(btn => {
+            btn.onclick = () => onBrowse(btn.getAttribute("data-fp-nav") || "");
+          });
+          const pickBtn = mountEl.querySelector("[data-fp-pick-here]");
+          if (pickBtn) pickBtn.onclick = () => onSelect(safeBrowse);
+        };
+
+        const fpMount = document.getElementById("pracFolderPickerMount");
+        const fpHidden = document.getElementById("pracFolder");
+        const refreshInlineFp = () => renderAndroidFolderPicker(
+          fpMount,
+          state.adminTargetFolderId,
+          state.adminFpBrowseId,
+          (sel) => {
+            state.adminTargetFolderId = sel;
+            if (fpHidden) fpHidden.value = sel;
+            refreshInlineFp();
+          },
+          (br) => {
+            state.adminFpBrowseId = br;
+            refreshInlineFp();
+          }
+        );
+        if (fpMount) refreshInlineFp();
+
+        const persistFolderOrder = async (orderedFolderTests) => {
+          const updates = { updatedAt: serverTimestamp() };
+          orderedFolderTests.forEach((pt, i) => {
+            pt.sortOrder = i;
+            updates[`practice.${pt.testId}.sortOrder`] = i;
+          });
+          state.catalog.practice.sort((a, b) => {
+            if ((a.sortOrder ?? 999999) !== (b.sortOrder ?? 999999)) return (a.sortOrder ?? 999999) - (b.sortOrder ?? 999999);
+            return (b.updatedMs || 0) - (a.updatedMs || 0);
+          });
+          await updateDoc(doc(db, "portalData", "testCatalog"), updates);
+          writePortalCache();
+          await ghSyncPortalSnapshot("catalog");
+        };
+        el.querySelectorAll("[data-prac-up]").forEach(b => b.onclick = async () => {
+          const tid = b.getAttribute("data-prac-up");
+          const allF = new Set((state.catalog.practiceFolders || []).map(f => f.id));
+          const curF = allF.has(state.adminFolderId) ? state.adminFolderId : "";
+          const list = state.catalog.practice.filter(p => (allF.has(p.folderId) ? p.folderId : "") === curF);
+          const idx = list.findIndex(x => x.testId === tid);
+          if (idx <= 0) return;
+          [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
+          try { await persistFolderOrder(list); showBanner("Sequence updated!"); renderAdminTab(); } catch (err) { alert("Reorder failed: " + err.message); }
+        });
+        el.querySelectorAll("[data-prac-dn]").forEach(b => b.onclick = async () => {
+          const tid = b.getAttribute("data-prac-dn");
+          const allF = new Set((state.catalog.practiceFolders || []).map(f => f.id));
+          const curF = allF.has(state.adminFolderId) ? state.adminFolderId : "";
+          const list = state.catalog.practice.filter(p => (allF.has(p.folderId) ? p.folderId : "") === curF);
+          const idx = list.findIndex(x => x.testId === tid);
+          if (idx < 0 || idx >= list.length - 1) return;
+          [list[idx + 1], list[idx]] = [list[idx], list[idx + 1]];
+          try { await persistFolderOrder(list); showBanner("Sequence updated!"); renderAdminTab(); } catch (err) { alert("Reorder failed: " + err.message); }
+        });
+        el.querySelectorAll("[data-move-prac]").forEach(b => b.onclick = () => {
+          const p = state.catalog.practice.find(x => x.testId === b.getAttribute("data-move-prac"));
+          if (!p) return;
+          let targetSel = p.folderId || "";
+          let browseCur = p.folderId || "";
+          openModal(`
+            <h2 style="margin:0 0 6px;">Move Test File</h2>
+            <div style="font-size:12.5px;color:var(--slate-500);margin-bottom:10px;">Move <strong>${esc(p.title)}</strong> to another folder:</div>
+            <div id="moveFpMount" class="adm-folder-picker"></div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+              <button type="button" class="btn btn-outline" id="moveCancelBtn">Cancel</button>
+              <button type="button" class="btn btn-emerald" id="moveConfirmBtn">Move Here</button>
+            </div>
+          `);
+          const mEl = document.getElementById("moveFpMount");
+          const draw = () => renderAndroidFolderPicker(mEl, targetSel, browseCur, (s) => { targetSel = s; draw(); }, (br) => { browseCur = br; draw(); });
+          draw();
+          document.getElementById("moveCancelBtn").onclick = closeModal;
+          document.getElementById("moveConfirmBtn").onclick = async () => {
+            const btn = document.getElementById("moveConfirmBtn");
+            btn.disabled = true;
+            try {
+              await updateDoc(doc(db, "portalData", "testCatalog"), { [`practice.${p.testId}.folderId`]: targetSel, updatedAt: serverTimestamp() });
+              p.folderId = targetSel;
+              writePortalCache();
+              await ghSyncPortalSnapshot("catalog");
+              closeModal();
+              showBanner(`Moved "${p.title}" to ${getPracticeFolderDisplayPath(targetSel)}!`);
+              renderAdminTab();
+            } catch (err) {
+              alert("Move failed: " + err.message);
+              btn.disabled = false;
+            }
+          };
+        });
+
         document.getElementById("pracFilePick").onchange = (e) => {
           const f = e.target.files[0]; if (!f) return;
           const r = new FileReader(); r.onload = () => { document.getElementById("pracJson").value = r.result; }; r.readAsText(f);
@@ -6021,6 +6539,8 @@
           state.editingPracticeId = p.testId;
           state.editingPracticePath = p.githubPath || "";
           state.editingPracticeCreatedAt = null;
+          state.adminTargetFolderId = p.folderId || "";
+          state.adminFpBrowseId = p.folderId || "";
           renderAdminTab();
           const folderSelEl = document.getElementById("pracFolder");
           if (folderSelEl) folderSelEl.value = p.folderId || "";
@@ -6029,6 +6549,7 @@
           document.getElementById("pracDur").value = p.durationMinutes;
           document.getElementById("pracPos").value = p.marksCorrect;
           document.getElementById("pracNeg").value = p.marksNegative;
+          wirePresetChips(el);
           try {
             if (p.jsonUrl) {
               const sep = p.jsonUrl.includes("?") ? "&" : "?";
@@ -6074,6 +6595,22 @@
           }
         });
       } else {
+        el.querySelectorAll("[data-preset-for]").forEach(row => {
+          const inpId = row.getAttribute("data-preset-for");
+          const inp = document.getElementById(inpId);
+          if (!inp) return;
+          const syncActive = () => {
+            const cur = Number(inp.value);
+            row.querySelectorAll("[data-pval]").forEach(ch => {
+              ch.classList.toggle("active", Math.abs(Number(ch.getAttribute("data-pval")) - cur) < 0.005);
+            });
+          };
+          row.querySelectorAll("[data-pval]").forEach(ch => {
+            ch.onclick = () => { inp.value = ch.getAttribute("data-pval"); syncActive(); };
+          });
+          inp.addEventListener("input", syncActive);
+          syncActive();
+        });
         document.getElementById("scFilePick").onchange = (e) => {
           const f = e.target.files[0]; if (!f) return;
           const r = new FileReader(); r.onload = () => { document.getElementById("scJson").value = r.result; }; r.readAsText(f);
@@ -6309,6 +6846,7 @@
     async function saveConfigToFirestore() {
       state.config.blocks.forEach((b, i) => b.orderIndex = i);
       state.config.socialLinks.forEach((s, i) => s.orderIndex = i);
+      (state.config.quickLinks || []).forEach((q, i) => q.orderIndex = i);
       (state.config.meritListLinks || []).forEach((m, i) => m.orderIndex = i);
       const rawBase = deriveGithubRawBase();
       if (rawBase) state.config.githubRawBase = rawBase;
@@ -6320,6 +6858,8 @@
         githubRawBase: state.config.githubRawBase || "",
         apkDownloadUrl: state.config.apkDownloadUrl || "",
         playStoreUrl: state.config.playStoreUrl || "",
+        showQuickLinksBar: state.config.showQuickLinksBar !== false,
+        quickLinks: state.config.quickLinks || [],
         blocks: state.config.blocks,
         socialLinks: state.config.socialLinks,
         meritListLinks: state.config.meritListLinks || [],
