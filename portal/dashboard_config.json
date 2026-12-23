@@ -94,7 +94,18 @@
   ],
   "showTimeTableButton": true,
   "timeTableButtonLabel": "Time Table",
-  "timeTableEntries": [],
+  "timeTableButtonOrder": 1,
+  "timeTableEntries": [
+    {
+      "id": "tt_1798035550397",
+      "date": "25 Dec",
+      "day": "Friday",
+      "timing": "",
+      "title": "Revolt of 1857",
+      "syllabus": "Modern History",
+      "orderIndex": 0
+    }
+  ],
   "meritListLinks": [
     {
       "id": "ml_1795226091967",
@@ -105,5 +116,5 @@
       "orderIndex": 0
     }
   ],
-  "updatedAtMs": 1798033612956
+  "updatedAtMs": 1798035556863
 }
