@@ -1746,6 +1746,177 @@
       border-color: #1d4ed8;
       box-shadow: 0 6px 18px rgba(29, 78, 216, 0.28);
     }
+    /* Modern Editorial Text Article Card */
+    .article-card {
+      display: flex;
+      align-items: stretch;
+      background: #ffffff;
+      border: 1px solid #dce5f2;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.055);
+    }
+    .article-accent {
+      width: 5px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #0b2854 0%, #2563eb 100%);
+    }
+    .article-inner {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .article-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .article-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .article-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef4ff;
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .article-title {
+      margin: 0;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #0b2854;
+      letter-spacing: -0.015em;
+    }
+    .article-divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, #dbeafe 0%, #e2e8f0 70%, transparent 100%);
+    }
+    .article-body {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #334155;
+      white-space: pre-line;
+    }
+    .article-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .article-step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .article-step-num {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0b2854 0%, #1d4ed8 100%);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .article-step-text {
+      font-size: 13.75px;
+      line-height: 1.5;
+      color: #1e293b;
+      font-weight: 500;
+    }
+    /* Admin Studio Home Page Layout Manager */
+    .home-sec-card {
+      background: #f8fafc;
+      border: 1px solid #dbe4f0;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .home-sec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .home-sec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .home-sec-row.is-hidden {
+      opacity: 0.62;
+      background: #f1f5f9;
+    }
+    .home-sec-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+    .home-sec-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--royal-600);
+      flex-shrink: 0;
+    }
+    .home-sec-idx {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
     /* Professional Home Stats, Highlights & Quick Guide */
     .home-stats-grid {
       display: grid;
@@ -2373,6 +2544,45 @@
       return toDriveImage(s);
     }
 
+    const HOME_SECTION_DEFS = [
+      { key: "MARQUEE", label: "Scheduled Tests Moving Strip" },
+      { key: "QUICK_LINKS", label: "Quick Link & Time Table Buttons" },
+      { key: "CMS_BLOCKS", label: "Banners, Articles & Media" },
+      { key: "STATS", label: "Portal Live Stats Strip" },
+      { key: "TOPIC_TESTS", label: "Topic Wise Test (5 Tests)" },
+      { key: "JOIN_CODE", label: "Join Test via Code Box" },
+      { key: "SCHEDULED", label: "Scheduled Live Exams" },
+      { key: "MERIT_LIST", label: "Merit List PDF Table" },
+      { key: "LIBRARY", label: "Practice & Quiz Library" },
+      { key: "FEATURES", label: "Portal Features & Highlights" },
+      { key: "QUICK_GUIDE", label: "3-Step Quick Start Guide" }
+    ];
+
+    function normalizeHomeSections(raw, showMeritOnHome = true) {
+      const validKeys = new Set(HOME_SECTION_DEFS.map(d => d.key));
+      const seen = new Set();
+      const cleaned = [];
+      const arr = Array.isArray(raw) ? raw.slice().sort((a, b) => (Number(a?.orderIndex || 0) - Number(b?.orderIndex || 0))) : [];
+      arr.forEach(item => {
+        const k = String(item?.key || "").trim().toUpperCase();
+        if (validKeys.has(k) && !seen.has(k)) {
+          seen.add(k);
+          cleaned.push({ key: k, visible: item.visible !== false, orderIndex: cleaned.length });
+        }
+      });
+      HOME_SECTION_DEFS.forEach(def => {
+        if (!seen.has(def.key)) {
+          seen.add(def.key);
+          cleaned.push({
+            key: def.key,
+            visible: def.key === "MERIT_LIST" ? showMeritOnHome !== false : true,
+            orderIndex: cleaned.length
+          });
+        }
+      });
+      return cleaned.map((it, idx) => ({ ...it, orderIndex: idx }));
+    }
+
     // --- App State ---
     const state = {
       tab: "HOME",
@@ -2434,7 +2644,9 @@
         timeTableButtonOrder: 0,
         timeTableEntries: [],
         meritListLinks: [],
-        showMeritListOnHome: true
+        showMeritListOnHome: true,
+        footerCopyrightText: "",
+        homeSections: normalizeHomeSections([], true)
       },
       catalog: { scheduled: [], practice: [], practiceFolders: [] },
       testAttemptCounts: {},
@@ -3257,7 +3469,9 @@
         timeTableButtonOrder: Math.max(0, Math.min(50, Number.isFinite(Number(d.timeTableButtonOrder)) ? Math.floor(Number(d.timeTableButtonOrder)) : 0)),
         timeTableEntries: (d.timeTableEntries || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0)),
         meritListLinks: (d.meritListLinks || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0)),
-        showMeritListOnHome: d.showMeritListOnHome !== false
+        showMeritListOnHome: d.showMeritListOnHome !== false,
+        footerCopyrightText: String(d.footerCopyrightText || "").trim(),
+        homeSections: normalizeHomeSections(d.homeSections, d.showMeritListOnHome !== false)
       };
     }
 
@@ -4354,15 +4568,38 @@
           </div>
         `;
       }
+      const rawLines = String(b.body || "").replace(/\r\n/g, "\n").split("\n").map(l => l.trim()).filter(Boolean);
+      const stepRegex = /^(\d{1,2})[.)]\s+(.+)$/;
+      const hasNumberedSteps = rawLines.length > 0 && rawLines.some(l => stepRegex.test(l));
+      let articleBodyHtml = "";
+      if (rawLines.length > 0) {
+        if (hasNumberedSteps) {
+          articleBodyHtml = `<div class="article-steps">` + rawLines.map(line => {
+            const m = line.match(stepRegex);
+            if (m) {
+              return `<div class="article-step-row"><span class="article-step-num">${esc(m[1])}</span><span class="article-step-text">${esc(m[2])}</span></div>`;
+            }
+            return `<p class="article-body">${esc(line)}</p>`;
+          }).join("") + `</div>`;
+        } else {
+          articleBodyHtml = `<p class="article-body">${esc(b.body)}</p>`;
+        }
+      }
       return `
-        <div class="card ${colCls}">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--royal-600)" style="flex-shrink:0;"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg>
-            ${b.badgeText ? `<span class="badge badge-blue">${esc(b.badgeText)}</span>` : ""}
+        <article class="article-card ${colCls}">
+          <div class="article-accent" aria-hidden="true"></div>
+          <div class="article-inner">
+            <div class="article-head">
+              <span class="article-ico" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg>
+              </span>
+              ${b.badgeText ? `<span class="article-badge">${esc(b.badgeText)}</span>` : ""}
+            </div>
+            ${b.title ? `<h3 class="article-title">${esc(b.title)}</h3>` : ""}
+            ${(b.title && rawLines.length > 0) ? `<div class="article-divider" aria-hidden="true"></div>` : ""}
+            ${articleBodyHtml}
           </div>
-          ${b.title ? `<h3 style="margin:0 0 6px;font-size:16px;">${esc(b.title)}</h3>` : ""}
-          ${b.body ? `<p style="margin:0;color:var(--slate-700);white-space:pre-line;font-size:13.5px;">${esc(b.body)}</p>` : ""}
-        </div>
+        </article>
       `;
     }
 
@@ -4796,10 +5033,13 @@
       const shortBrand = rawTitle.replace(/\s*(Free\s+)?Test\s+Series.*$/i, "").trim() || rawInst || "Crack CGPSC";
       const brandDisplay = rawInst || shortBrand;
       const year = new Date().getFullYear();
+      const customCopy = String(state.config.footerCopyrightText || "").trim();
       const sameBrand = rawInst && shortBrand && rawInst.toLowerCase().includes(shortBrand.toLowerCase());
-      const copyrightLine = sameBrand
-        ? `&copy; ${year} <strong>${esc(shortBrand)}</strong>. All rights reserved.`
-        : `&copy; ${year} <strong>${esc(brandDisplay)}</strong>. All rights reserved.`;
+      const copyrightLine = customCopy
+        ? esc(customCopy)
+        : (sameBrand
+          ? `&copy; ${year} <strong>${esc(shortBrand)}</strong>. All rights reserved.`
+          : `&copy; ${year} <strong>${esc(brandDisplay)}</strong>. All rights reserved.`);
       return `
         <footer class="footer-card">
           <div style="display:flex;align-items:center;gap:8px;">
@@ -5061,7 +5301,7 @@
             </span>
             <div>
               <div class="home-stat-val">${activeSchedCount}</div>
-              <div class="home-stat-lbl">Scheduled Live</div>
+              <div class="home-stat-lbl">Scheduled Live Test</div>
             </div>
           </div>
           <div class="home-stat-tile">
@@ -5192,18 +5432,27 @@
       const highlightsHtml = renderHomeHighlightsHtml();
       const quickGuideHtml = renderHomeQuickGuideHtml();
 
+      const sectionMap = {
+        MARQUEE: marqueeHtml,
+        QUICK_LINKS: quickLinksHtml,
+        CMS_BLOCKS: blocksHtml ? `<div class="cms-grid">${blocksHtml}</div>` : "",
+        STATS: statsHtml,
+        TOPIC_TESTS: freeTestsHtml,
+        JOIN_CODE: renderJoinByCodeCardHtml("homeCodeInput", "homeCodeJoinBtn", "homeCodePasteBtn"),
+        SCHEDULED: schedList.length ? `<div class="sec-head-bar"><div class="sec-head-left"><span class="sec-head-accent live"></span><span class="sec-head-ico live"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg></span><h2 class="sec-head-title">Scheduled Live Exams</h2></div><button class="sec-head-link" data-jump-tab="TESTS" data-jump-sub="SCHEDULED">View All &rarr;</button></div>${renderScheduledSectionHtml(schedList)}` : "",
+        MERIT_LIST: meritTableHtml,
+        LIBRARY: hasPracOrFolders ? `<div class="sec-head-bar"><div class="sec-head-left"><span class="sec-head-accent lib"></span><span class="sec-head-ico lib"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></span><h2 class="sec-head-title">Practice &amp; Quiz Library</h2></div><button class="sec-head-link" data-jump-tab="TESTS" data-jump-sub="LIBRARY">All Folders &rarr;</button></div>${pracFmHtml}` : "",
+        FEATURES: highlightsHtml,
+        QUICK_GUIDE: quickGuideHtml
+      };
+      const orderedSections = normalizeHomeSections(state.config.homeSections, state.config.showMeritListOnHome !== false);
+      const bodySectionsHtml = orderedSections
+        .filter(sec => sec.visible)
+        .map(sec => sectionMap[sec.key] || "")
+        .join("\n");
+
       el.innerHTML = `
-        ${marqueeHtml}
-        ${quickLinksHtml}
-        <div class="cms-grid">${blocksHtml}</div>
-        ${statsHtml}
-        ${freeTestsHtml}
-        ${renderJoinByCodeCardHtml("homeCodeInput", "homeCodeJoinBtn", "homeCodePasteBtn")}
-        ${schedList.length ? `<div class="sec-head-bar"><div class="sec-head-left"><span class="sec-head-accent live"></span><span class="sec-head-ico live"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg></span><h2 class="sec-head-title">Scheduled Live Exams</h2></div><button class="sec-head-link" data-jump-tab="TESTS" data-jump-sub="SCHEDULED">View All &rarr;</button></div>${renderScheduledSectionHtml(schedList)}` : ""}
-        ${meritTableHtml}
-        ${hasPracOrFolders ? `<div class="sec-head-bar"><div class="sec-head-left"><span class="sec-head-accent lib"></span><span class="sec-head-ico lib"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></span><h2 class="sec-head-title">Practice &amp; Quiz Library</h2></div><button class="sec-head-link" data-jump-tab="TESTS" data-jump-sub="LIBRARY">All Folders &rarr;</button></div>${pracFmHtml}` : ""}
-        ${highlightsHtml}
-        ${quickGuideHtml}
+        ${bodySectionsHtml}
         ${renderFooterHtml()}
       `;
       const ttBtn = document.getElementById("openTimeTableBtn");
@@ -6404,6 +6653,36 @@
                 <input id="admPlayUrl" placeholder="https://play.google.com/store/apps/details?id=..." value="${esc(state.config.playStoreUrl)}" />
               </div>
             </div>
+            <div class="field-group">
+              <label class="field-label" for="admFooterCopy">Footer Copyright Text (Optional)</label>
+              <input id="admFooterCopy" maxlength="160" placeholder="© 2026 Crack CGPSC. All rights reserved." value="${esc(state.config.footerCopyrightText || "")}" />
+              <div style="font-size:11.5px;color:var(--slate-500);">Leave blank to auto-show &ldquo;&copy; ${new Date().getFullYear()} Crack CGPSC. All rights reserved.&rdquo;</div>
+            </div>
+            <div class="home-sec-card">
+              <div>
+                <h3 style="margin:0;font-size:15px;">Home Page Layout (Show/Hide &amp; Sequence)</h3>
+                <div style="font-size:12px;color:var(--slate-500);margin-top:2px;">Tick sections to show on Home and use arrows to reorder. Click &ldquo;Publish Branding &amp; Footer Live&rdquo; below to apply.</div>
+              </div>
+              <div class="home-sec-list">
+                ${normalizeHomeSections(state.config.homeSections, state.config.showMeritListOnHome !== false).map((sec, idx, arr) => {
+                  const def = HOME_SECTION_DEFS.find(d => d.key === sec.key);
+                  const lbl = def ? def.label : sec.key;
+                  return `
+                    <div class="home-sec-row ${sec.visible ? "" : "is-hidden"}">
+                      <label class="home-sec-label">
+                        <input type="checkbox" data-hsec-chk="${idx}" ${sec.visible ? "checked" : ""} />
+                        <span class="home-sec-idx">${idx + 1}</span>
+                        <span>${esc(lbl)}</span>
+                      </label>
+                      <div style="display:flex;gap:4px;flex-shrink:0;">
+                        <button type="button" class="seq-btn" data-hsec-up="${idx}" ${idx === 0 ? "disabled" : ""} aria-label="Move ${esc(lbl)} up">&uarr;</button>
+                        <button type="button" class="seq-btn" data-hsec-dn="${idx}" ${idx === arr.length - 1 ? "disabled" : ""} aria-label="Move ${esc(lbl)} down">&darr;</button>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn btn-emerald" style="flex:1;" id="saveBrandBtn">Publish Branding &amp; Footer Live</button>
               <button class="btn btn-outline" id="pushAllGhBtn" ${ghReady ? "" : "disabled"}>Push CMS &amp; Catalog to GitHub (0-Read)</button>
@@ -7174,6 +7453,55 @@
             renderAdminTab();
           }
         };
+        const syncDraftBrandingInputs = () => {
+          const tEl = document.getElementById("admTitle");
+          const iEl = document.getElementById("admInst");
+          const lEl = document.getElementById("admLogo");
+          const aEl = document.getElementById("admApkUrl");
+          const pEl = document.getElementById("admPlayUrl");
+          const fEl = document.getElementById("admFooterCopy");
+          if (tEl) state.config.portalTitle = tEl.value;
+          if (iEl) state.config.instituteName = iEl.value;
+          if (lEl) state.config.logoDriveUrl = lEl.value;
+          if (aEl) state.config.apkDownloadUrl = aEl.value;
+          if (pEl) state.config.playStoreUrl = pEl.value;
+          if (fEl) state.config.footerCopyrightText = fEl.value;
+        };
+        el.querySelectorAll("[data-hsec-chk]").forEach(chk => chk.onchange = () => {
+          syncDraftBrandingInputs();
+          const idx = Number(chk.getAttribute("data-hsec-chk"));
+          const secs = normalizeHomeSections(state.config.homeSections, state.config.showMeritListOnHome !== false);
+          if (secs[idx]) {
+            secs[idx].visible = chk.checked;
+            if (secs[idx].key === "MERIT_LIST") state.config.showMeritListOnHome = chk.checked;
+          }
+          state.config.homeSections = secs;
+          renderAdminTab();
+        });
+        el.querySelectorAll("[data-hsec-up]").forEach(btn => btn.onclick = () => {
+          syncDraftBrandingInputs();
+          const idx = Number(btn.getAttribute("data-hsec-up"));
+          const secs = normalizeHomeSections(state.config.homeSections, state.config.showMeritListOnHome !== false);
+          if (idx > 0 && idx < secs.length) {
+            const tmp = secs[idx - 1];
+            secs[idx - 1] = secs[idx];
+            secs[idx] = tmp;
+            state.config.homeSections = secs.map((s, i) => ({ ...s, orderIndex: i }));
+            renderAdminTab();
+          }
+        });
+        el.querySelectorAll("[data-hsec-dn]").forEach(btn => btn.onclick = () => {
+          syncDraftBrandingInputs();
+          const idx = Number(btn.getAttribute("data-hsec-dn"));
+          const secs = normalizeHomeSections(state.config.homeSections, state.config.showMeritListOnHome !== false);
+          if (idx >= 0 && idx < secs.length - 1) {
+            const tmp = secs[idx + 1];
+            secs[idx + 1] = secs[idx];
+            secs[idx] = tmp;
+            state.config.homeSections = secs.map((s, i) => ({ ...s, orderIndex: i }));
+            renderAdminTab();
+          }
+        });
         document.getElementById("saveBrandBtn").onclick = async () => {
           try {
             state.config.portalTitle = document.getElementById("admTitle").value.trim() || "Crack CGPSC Free Test Series";
@@ -7182,6 +7510,12 @@
             state.config.resolvedLogoUrl = toDriveImage(state.config.logoDriveUrl);
             state.config.apkDownloadUrl = document.getElementById("admApkUrl").value.trim();
             state.config.playStoreUrl = document.getElementById("admPlayUrl").value.trim();
+            const fEl = document.getElementById("admFooterCopy");
+            state.config.footerCopyrightText = fEl ? fEl.value.trim().slice(0, 160) : "";
+            const normSecs = normalizeHomeSections(state.config.homeSections, state.config.showMeritListOnHome !== false);
+            state.config.homeSections = normSecs;
+            const meritSec = normSecs.find(s => s.key === "MERIT_LIST");
+            if (meritSec) state.config.showMeritListOnHome = meritSec.visible;
             if (chkQl) state.config.showQuickLinksBar = chkQl.checked;
             await saveConfigToFirestore();
           } catch (err) {
@@ -8096,6 +8430,8 @@
         if (chkMeritHome) {
           chkMeritHome.onchange = async () => {
             state.config.showMeritListOnHome = chkMeritHome.checked;
+            state.config.homeSections = normalizeHomeSections(state.config.homeSections, chkMeritHome.checked)
+              .map(s => s.key === "MERIT_LIST" ? { ...s, visible: chkMeritHome.checked } : s);
             await saveConfigToFirestore();
             showBanner(chkMeritHome.checked ? "Merit List table shown on Home page!" : "Merit List table hidden from Home page!");
           };
@@ -8255,6 +8591,8 @@
         socialLinks: state.config.socialLinks,
         meritListLinks: state.config.meritListLinks || [],
         showMeritListOnHome: state.config.showMeritListOnHome !== false,
+        footerCopyrightText: String(state.config.footerCopyrightText || "").trim().slice(0, 160),
+        homeSections: normalizeHomeSections(state.config.homeSections, state.config.showMeritListOnHome !== false),
         updatedAt: serverTimestamp()
       });
       writePortalCache();
