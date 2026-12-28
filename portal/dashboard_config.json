@@ -11,8 +11,8 @@
       "id": "hero_welcome",
       "type": "DRIVE_VIDEO",
       "badgeText": "OFFICIAL PORTAL",
-      "title": "CGPSC Prelims & Vyapam 2026 Free Test Series",
-      "body": "Attempt timed All-State mock exams, track your official Rank List, and practice topic-wise quizzes in English & हिंदी.",
+      "title": "CGPSC & Vyapam Free Test Series",
+      "body": "Watch 👆Video How to give Free Test Series",
       "driveUrl": "https://youtu.be/jyBQSi9jSjk?si=QZqo0FVy2xtUp8Ft",
       "resolvedMediaUrl": "https://www.youtube-nocookie.com/embed/jyBQSi9jSjk?controls=1&fs=1&playsinline=1&rel=0&modestbranding=1",
       "layoutWidth": "FULL",
@@ -36,7 +36,7 @@
       "imageMaxHeight": 300,
       "imageFit": "CONTAIN",
       "videoFormat": "AUTO",
-      "visible": false,
+      "visible": true,
       "orderIndex": 1
     }
   ],
@@ -116,5 +116,5 @@
       "orderIndex": 0
     }
   ],
-  "updatedAtMs": 1798435464570
+  "updatedAtMs": 1798435866740
 }
