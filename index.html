@@ -1708,6 +1708,44 @@
       border-color: rgba(251, 191, 36, 0.55);
       cursor: pointer;
     }
+    .section-float-pills {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .section-float-pills::-webkit-scrollbar { display: none; }
+    .section-float-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--navy-900);
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+    }
+    .section-float-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+    }
+    .section-float-pill.active {
+      background: linear-gradient(135deg, #0b2854 0%, #1d4ed8 100%);
+      color: #fff;
+      border-color: #1d4ed8;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.28);
+    }
     /* Moving Scheduled Test Marquee Strip */
     .sched-marquee-strip {
       display: flex;
@@ -2170,6 +2208,8 @@
     // --- App State ---
     const state = {
       tab: "HOME",
+      testsSubTab: "SCHEDULED",
+      resultsSubTab: "RESULTS",
       adminSubTab: "BRANDING",
       config: {
         portalTitle: "Crack CGPSC Free Test Series",
@@ -2225,7 +2265,8 @@
         timeTableButtonLabel: "Time Table",
         timeTableButtonOrder: 0,
         timeTableEntries: [],
-        meritListLinks: []
+        meritListLinks: [],
+        showMeritListOnHome: true
       },
       catalog: { scheduled: [], practice: [], practiceFolders: [] },
       testAttemptCounts: {},
@@ -3047,7 +3088,8 @@
         timeTableButtonLabel: String(d.timeTableButtonLabel || "Time Table").trim() || "Time Table",
         timeTableButtonOrder: Math.max(0, Math.min(50, Number.isFinite(Number(d.timeTableButtonOrder)) ? Math.floor(Number(d.timeTableButtonOrder)) : 0)),
         timeTableEntries: (d.timeTableEntries || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0)),
-        meritListLinks: (d.meritListLinks || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0))
+        meritListLinks: (d.meritListLinks || []).slice().sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0)),
+        showMeritListOnHome: d.showMeritListOnHome !== false
       };
     }
 
@@ -3605,7 +3647,7 @@
           <strong>Google Sign-In cannot run on <code>${esc(window.location.protocol)}</code> (File Explorer / Local HTML).</strong><br/>
           Google OAuth requires an <code>https://</code> or <code>http://localhost</code> URL.<br/>
           &bull; <strong>Easiest Mobile Fix (Zero Coding):</strong> Rename this file to <code>index.html</code> &amp; drag-drop it to <strong>Netlify Drop</strong> or <strong>Firebase Hosting</strong>, then add that URL under <em>Firebase Console &rarr; Authentication &rarr; Authorized domains</em>.<br/>
-          &bull; Or use the <strong>Play Local JSON File</strong> option inside Tests tab right now without logging in.
+          &bull; Or use the <strong>Test File Player</strong> option inside Tests tab right now without logging in.
         </div>
       ` : "";
       openModal(`
@@ -4760,7 +4802,7 @@
               </div>
             `).join("")}
           </div>
-          <button type="button" class="topic-more-btn" data-jump-tab="TESTS">
+          <button type="button" class="topic-more-btn" data-jump-tab="TESTS" data-jump-sub="LIBRARY">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
             <span>More &rarr;</span>
           </button>
@@ -4778,7 +4820,7 @@
       const publicPrac = (state.catalog.practice || []).filter(p => !p.isCodeOnly);
       const hasPracOrFolders = (publicPrac.length > 0 || (state.catalog.practiceFolders || []).length > 0);
       const pracFmHtml = hasPracOrFolders ? renderFileManagerLibraryHtml("studentHomeFolderId", state.studentFolderSearch) : "";
-      const meritTableHtml = renderMeritLinksTableHtml(false);
+      const meritTableHtml = state.config.showMeritListOnHome !== false ? renderMeritLinksTableHtml(false) : "";
 
       el.innerHTML = `
         ${marqueeHtml}
@@ -4795,9 +4837,9 @@
             <button class="btn btn-primary" id="homeCodeJoinBtn" style="white-space:nowrap;flex-shrink:0;">Join &rarr;</button>
           </div>
         </div>
-        ${schedList.length ? `<div class="sec-head-bar"><div class="sec-head-left"><span class="sec-head-accent live"></span><span class="sec-head-ico live"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg></span><h2 class="sec-head-title">Scheduled Live Exams</h2></div><button class="sec-head-link" data-jump-tab="TESTS">View All &rarr;</button></div>${renderScheduledSectionHtml(schedList)}` : ""}
+        ${schedList.length ? `<div class="sec-head-bar"><div class="sec-head-left"><span class="sec-head-accent live"></span><span class="sec-head-ico live"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg></span><h2 class="sec-head-title">Scheduled Live Exams</h2></div><button class="sec-head-link" data-jump-tab="TESTS" data-jump-sub="SCHEDULED">View All &rarr;</button></div>${renderScheduledSectionHtml(schedList)}` : ""}
         ${meritTableHtml}
-        ${hasPracOrFolders ? `<div class="sec-head-bar"><div class="sec-head-left"><span class="sec-head-accent lib"></span><span class="sec-head-ico lib"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></span><h2 class="sec-head-title">Practice &amp; Quiz Library</h2></div><button class="sec-head-link" data-jump-tab="TESTS">All Folders &rarr;</button></div>${pracFmHtml}` : ""}
+        ${hasPracOrFolders ? `<div class="sec-head-bar"><div class="sec-head-left"><span class="sec-head-accent lib"></span><span class="sec-head-ico lib"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></span><h2 class="sec-head-title">Practice &amp; Quiz Library</h2></div><button class="sec-head-link" data-jump-tab="TESTS" data-jump-sub="LIBRARY">All Folders &rarr;</button></div>${pracFmHtml}` : ""}
         ${renderFooterHtml()}
       `;
       const ttBtn = document.getElementById("openTimeTableBtn");
@@ -4821,6 +4863,9 @@
       });
       el.querySelectorAll("[data-jump-tab]").forEach(btn => btn.onclick = () => {
         const t = btn.getAttribute("data-jump-tab");
+        const sub = btn.getAttribute("data-jump-sub");
+        if (t === "TESTS" && sub) state.testsSubTab = sub;
+        if (t === "RESULTS" && sub) state.resultsSubTab = sub;
         if (state.tab !== t && t !== "HOME") pushAppHistory("TAB", { tab: t });
         state.tab = t;
         renderHeader(); renderPortalTabs();
@@ -4833,35 +4878,132 @@
 
     function renderTestsTab() {
       const el = document.getElementById("tabTESTS");
-      const pracFmHtml = renderFileManagerLibraryHtml("studentTestsFolderId", state.studentFolderSearch);
-      el.innerHTML = `
-        <div class="sec-head-bar">
-          <div class="sec-head-left">
-            <span class="sec-head-accent"></span>
-            <h2 class="sec-head-title" style="font-size:20px;">All Scheduled &amp; Practice Tests</h2>
-          </div>
-          <button class="btn btn-outline" id="openLocalJsonBtn">Play Local JSON File</button>
+      const sub = ["SCHEDULED", "LIBRARY", "PLAYER"].includes(state.testsSubTab) ? state.testsSubTab : "SCHEDULED";
+      state.testsSubTab = sub;
+
+      const pillsHtml = `
+        <div class="section-float-pills" role="tablist" aria-label="Test Sections">
+          <button type="button" class="section-float-pill ${sub === "SCHEDULED" ? "active" : ""}" data-tests-sub="SCHEDULED">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg>
+            <span>Scheduled Test</span>
+          </button>
+          <button type="button" class="section-float-pill ${sub === "LIBRARY" ? "active" : ""}" data-tests-sub="LIBRARY">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+            <span>Test Library</span>
+          </button>
+          <button type="button" class="section-float-pill ${sub === "PLAYER" ? "active" : ""}" data-tests-sub="PLAYER">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm-2 16l-4-4h2.5v-3h3v3H16l-4 4zm1-9V3.5L18.5 9H13z"/></svg>
+            <span>Test File Player</span>
+          </button>
         </div>
-        <div class="sec-head-bar"><div class="sec-head-left"><span class="sec-head-accent live"></span><h3 class="sec-head-title" style="font-size:17px;">Scheduled Fixed-Window Exams</h3></div></div>
-        ${renderScheduledSectionHtml(state.catalog.scheduled, "No scheduled exams published yet.")}
-        <div class="sec-head-bar"><div class="sec-head-left"><span class="sec-head-accent lib"></span><h3 class="sec-head-title" style="font-size:17px;">Practice &amp; Quiz Library</h3></div></div>
-        ${pracFmHtml}
-        ${renderFooterHtml()}
       `;
-      wireFileManagerEvents(el, "studentTestsFolderId");
-      wireTestCardButtons(el);
-      document.getElementById("openLocalJsonBtn").onclick = openLocalJsonModal;
+
+      let contentHtml = "";
+      if (sub === "SCHEDULED") {
+        contentHtml = `
+          <div class="sec-head-bar"><div class="sec-head-left"><span class="sec-head-accent live"></span><h2 class="sec-head-title" style="font-size:18px;">Scheduled Test</h2></div></div>
+          ${renderScheduledSectionHtml(state.catalog.scheduled, "No scheduled exams published yet.")}
+        `;
+      } else if (sub === "LIBRARY") {
+        const pracFmHtml = renderFileManagerLibraryHtml("studentTestsFolderId", state.studentFolderSearch);
+        contentHtml = `
+          <div class="sec-head-bar"><div class="sec-head-left"><span class="sec-head-accent lib"></span><h2 class="sec-head-title" style="font-size:18px;">Test Library</h2></div></div>
+          ${pracFmHtml}
+        `;
+      } else {
+        contentHtml = `
+          <div class="card stack" style="gap:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:44px;height:44px;border-radius:12px;background:var(--royal-50);color:var(--royal-600);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm-2 16l-4-4h2.5v-3h3v3H16l-4 4zm1-9V3.5L18.5 9H13z"/></svg>
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:18px;">Test File Player</h2>
+                <div style="font-size:12.5px;color:var(--slate-500);">Upload a test file from your device or paste the test content below to start practicing.</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input type="file" id="inlineTestFilePick" accept=".json,.txt" style="flex:1;min-width:180px;" />
+              <button type="button" class="btn btn-outline" id="inlineLoadSampleBtn" style="white-space:nowrap;">Load Demo</button>
+            </div>
+            <div id="inlineFileStatus" style="display:none;font-size:12.5px;color:var(--emerald-600);background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:8px 12px;font-weight:600;"></div>
+            <div class="field-group">
+              <label class="field-label" for="inlineTestFileText">Test File Content</label>
+              <textarea id="inlineTestFileText" rows="8" placeholder="Paste your test file content here..."></textarea>
+            </div>
+            <div id="inlineFileError" style="display:none;font-size:12.5px;color:var(--rose-600);background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:8px 12px;"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" style="flex:1;min-width:150px;" id="inlineStartLocalTest">Start Test Mode</button>
+              <button type="button" class="btn btn-purple" style="flex:1;min-width:150px;" id="inlineStartLocalQuiz">Start Quiz Mode</button>
+            </div>
+          </div>
+        `;
+      }
+
+      el.innerHTML = `${pillsHtml}${contentHtml}${renderFooterHtml()}`;
+      el.querySelectorAll("[data-tests-sub]").forEach(btn => btn.onclick = () => {
+        state.testsSubTab = btn.getAttribute("data-tests-sub");
+        renderTestsTab();
+      });
+
+      if (sub === "SCHEDULED") {
+        wireTestCardButtons(el);
+      } else if (sub === "LIBRARY") {
+        wireFileManagerEvents(el, "studentTestsFolderId");
+        wireTestCardButtons(el);
+      } else {
+        const statusEl = document.getElementById("inlineFileStatus");
+        const errEl = document.getElementById("inlineFileError");
+        const textEl = document.getElementById("inlineTestFileText");
+        document.getElementById("inlineTestFilePick").onchange = (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = () => {
+            textEl.value = r.result;
+            errEl.style.display = "none";
+            statusEl.textContent = "Loaded file: " + f.name;
+            statusEl.style.display = "block";
+          };
+          r.readAsText(f);
+        };
+        document.getElementById("inlineLoadSampleBtn").onclick = () => {
+          textEl.value = JSON.stringify(DEFAULT_SAMPLE_JSON, null, 2);
+          errEl.style.display = "none";
+          statusEl.textContent = "Loaded: Sample Demo Test";
+          statusEl.style.display = "block";
+        };
+        const launchInline = (mode) => {
+          const raw = textEl.value.trim();
+          if (!raw) {
+            errEl.textContent = "Please upload a test file or paste test content first.";
+            errEl.style.display = "block";
+            return;
+          }
+          try {
+            const parsed = normalizeTestJson(raw);
+            errEl.style.display = "none";
+            startExamPlayer({ testId: `local_${Date.now()}`, isScheduled: false, mode, ...parsed });
+          } catch (err) {
+            const cleanMsg = String(err.message || "Invalid test file format.").replace(/\bjson\b/gi, "test file");
+            errEl.textContent = "Could not load test file: " + cleanMsg;
+            errEl.style.display = "block";
+          }
+        };
+        document.getElementById("inlineStartLocalTest").onclick = () => launchInline("TEST");
+        document.getElementById("inlineStartLocalQuiz").onclick = () => launchInline("QUIZ");
+      }
     }
 
     function openLocalJsonModal() {
       openModal(`
-        <h2 style="margin:0 0 10px;">Play Local JSON Test</h2>
+        <h2 style="margin:0 0 10px;">Test File Player</h2>
         <div class="stack" style="gap:10px;">
           <div style="display:flex;gap:8px;align-items:center;">
             <input type="file" id="localFilePick" accept=".json,.txt" />
             <button class="btn btn-outline" id="loadSampleBtn" style="white-space:nowrap;">Load Demo</button>
           </div>
-          <textarea id="localJsonText" rows="7" placeholder="Paste test JSON here...">${esc(JSON.stringify(DEFAULT_SAMPLE_JSON, null, 2))}</textarea>
+          <textarea id="localJsonText" rows="7" placeholder="Paste test file content here..."></textarea>
           <div style="display:flex;gap:10px;">
             <button class="btn btn-primary" style="flex:1;" id="startLocalTest">Start Test Mode</button>
             <button class="btn btn-purple" style="flex:1;" id="startLocalQuiz">Start Quiz Mode</button>
@@ -4883,7 +5025,9 @@
           const parsed = normalizeTestJson(document.getElementById("localJsonText").value);
           closeModal();
           startExamPlayer({ testId: `local_${Date.now()}`, isScheduled: false, mode, ...parsed });
-        } catch (err) { alert("Invalid JSON: " + err.message); }
+        } catch (err) {
+          alert("Could not load test file: " + String(err.message || "Invalid format.").replace(/\bjson\b/gi, "test file"));
+        }
       };
       document.getElementById("startLocalTest").onclick = () => launch("TEST");
       document.getElementById("startLocalQuiz").onclick = () => launch("QUIZ");
@@ -4891,43 +5035,67 @@
 
     function renderResultsTab() {
       const el = document.getElementById("tabRESULTS");
-      const meritTable = renderMeritLinksTableHtml(true);
-      const signInHint = !state.user ? `
-        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--royal-50);border-color:#bfdbfe;">
-          <div>
-            <strong>Sign In for Official Scheduled Exams &amp; Admit Card</strong>
-            <div style="font-size:12.5px;color:var(--slate-500);">Sign in once with Google to unlock all tests, Scheduled Merit Rank Lists, and your permanent Roll Number.</div>
-          </div>
-          <button class="btn btn-navy" id="resSignInBtn">Sign In with Google</button>
-        </div>
-      ` : "";
+      const sub = ["RESULTS", "MERIT"].includes(state.resultsSubTab) ? state.resultsSubTab : "RESULTS";
+      state.resultsSubTab = sub;
 
-      const attemptsHtml = state.attempts.map(a => `
-        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-          <div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
-              <strong>${esc(a.testTitle)}</strong>
-              ${a.isScheduled ? `<span class="badge badge-amber">SCHEDULED</span>` : `<span class="badge badge-blue">PRACTICE</span>`}
-            </div>
-            <div style="font-size:12px;color:var(--slate-500);">${esc(a.mode)} MODE &bull; &#10003; ${a.correctCount} &bull; &#10007; ${a.wrongCount} &bull; Acc ${a.accuracyPercent}% ${a.submittedAtMs ? `&bull; ${fmtDate(a.submittedAtMs)}` : ""} ${a.appSwitchWarnings ? `&bull; &#9888; ${a.appSwitchWarnings} switches` : ""}</div>
-          </div>
-          <div class="mono" style="font-weight:800;color:var(--royal-600);font-size:16px;">${Number(a.totalScore).toFixed(2)} / ${Number(a.maxScore).toFixed(0)}</div>
+      const pillsHtml = `
+        <div class="section-float-pills" role="tablist" aria-label="Results Sections">
+          <button type="button" class="section-float-pill ${sub === "RESULTS" ? "active" : ""}" data-results-sub="RESULTS">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            <span>My Results</span>
+          </button>
+          <button type="button" class="section-float-pill ${sub === "MERIT" ? "active" : ""}" data-results-sub="MERIT">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+            <span>Merit List</span>
+          </button>
         </div>
-      `).join("") || `<div class="card" style="font-size:13px;color:var(--slate-500);">No exam attempts recorded yet. Complete any Practice, Quiz, or Scheduled exam to view your scorecard here.</div>`;
-
-      el.innerHTML = `
-        ${meritTable}
-        ${signInHint}
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
-          <div>
-            <h2 style="margin:0;font-size:17px;">My Attempt History (${state.attempts.length})</h2>
-            <div style="font-size:12px;color:var(--slate-500);">Your recent Practice, Quiz &amp; Scheduled test scorecards</div>
-          </div>
-          ${state.attempts.length ? `<button class="btn btn-outline" id="clearLocalAttemptsBtn" style="color:var(--rose-600);padding:7px 11px;font-size:12px;">Clear History</button>` : ""}
-        </div>
-        <div class="stack">${attemptsHtml}</div>
-        ${renderFooterHtml()}
       `;
+
+      let contentHtml = "";
+      if (sub === "MERIT") {
+        contentHtml = renderMeritLinksTableHtml(true);
+      } else {
+        const signInHint = !state.user ? `
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--royal-50);border-color:#bfdbfe;">
+            <div>
+              <strong>Sign In for Official Scheduled Exams &amp; Admit Card</strong>
+              <div style="font-size:12.5px;color:var(--slate-500);">Sign in once with Google to unlock all tests, Scheduled Merit Rank Lists, and your permanent Roll Number.</div>
+            </div>
+            <button class="btn btn-navy" id="resSignInBtn">Sign In with Google</button>
+          </div>
+        ` : "";
+
+        const attemptsHtml = state.attempts.map(a => `
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
+                <strong>${esc(a.testTitle)}</strong>
+                ${a.isScheduled ? `<span class="badge badge-amber">SCHEDULED</span>` : `<span class="badge badge-blue">PRACTICE</span>`}
+              </div>
+              <div style="font-size:12px;color:var(--slate-500);">${esc(a.mode)} MODE &bull; &#10003; ${a.correctCount} &bull; &#10007; ${a.wrongCount} &bull; Acc ${a.accuracyPercent}% ${a.submittedAtMs ? `&bull; ${fmtDate(a.submittedAtMs)}` : ""} ${a.appSwitchWarnings ? `&bull; &#9888; ${a.appSwitchWarnings} switches` : ""}</div>
+            </div>
+            <div class="mono" style="font-weight:800;color:var(--royal-600);font-size:16px;">${Number(a.totalScore).toFixed(2)} / ${Number(a.maxScore).toFixed(0)}</div>
+          </div>
+        `).join("") || `<div class="card" style="font-size:13px;color:var(--slate-500);">No exam attempts recorded yet. Complete any Practice, Quiz, or Scheduled exam to view your scorecard here.</div>`;
+
+        contentHtml = `
+          ${signInHint}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
+            <div>
+              <h2 style="margin:0;font-size:17px;">My Attempt History (${state.attempts.length})</h2>
+              <div style="font-size:12px;color:var(--slate-500);">Your recent Practice, Quiz &amp; Scheduled test scorecards</div>
+            </div>
+            ${state.attempts.length ? `<button class="btn btn-outline" id="clearLocalAttemptsBtn" style="color:var(--rose-600);padding:7px 11px;font-size:12px;">Clear History</button>` : ""}
+          </div>
+          <div class="stack">${attemptsHtml}</div>
+        `;
+      }
+
+      el.innerHTML = `${pillsHtml}${contentHtml}${renderFooterHtml()}`;
+      el.querySelectorAll("[data-results-sub]").forEach(btn => btn.onclick = () => {
+        state.resultsSubTab = btn.getAttribute("data-results-sub");
+        renderResultsTab();
+      });
       const resSignInBtn = document.getElementById("resSignInBtn");
       if (resSignInBtn) resSignInBtn.onclick = openSignInModal;
       const clrBtn = document.getElementById("clearLocalAttemptsBtn");
@@ -6350,7 +6518,14 @@
           <div class="stack">${schedRows}</div>
           <div class="card stack">
             <h3 style="margin:0;">&#127942; Dashboard Merit List PDFs (Telegram Table)</h3>
-            <p style="margin:0;font-size:12.5px;color:var(--slate-500);">Download the Rank List PDF above, upload it to Telegram, and publish the Telegram PDF link below so all students see it cleanly on Dashboard &amp; Results.</p>
+            <p style="margin:0;font-size:12.5px;color:var(--slate-500);">Download the Rank List PDF above, upload it to Telegram, and publish the Telegram PDF link below so all students see it cleanly in Results &rarr; Merit List (and on Home if enabled).</p>
+            <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--royal-50);border:1px solid #bfdbfe;cursor:pointer;">
+              <input type="checkbox" id="chkShowMeritOnHome" ${state.config.showMeritListOnHome !== false ? "checked" : ""} style="width:18px;height:18px;cursor:pointer;accent-color:var(--royal-600);" />
+              <span>
+                <strong style="display:block;font-size:13.5px;color:var(--navy-900);">Show Merit List Table on Home Page</strong>
+                <span style="font-size:12px;color:var(--slate-500);">When turned off, the table is hidden from Home and stays visible inside Results &rarr; Merit List.</span>
+              </span>
+            </label>
             <div class="grid-3">
               <div class="field-group">
                 <label class="field-label" for="meritTitleInp">Exam Name</label>
@@ -7563,6 +7738,14 @@
           if (!n) showBanner("No pending ended test files to clean.");
           renderAdminTab();
         };
+        const chkMeritHome = document.getElementById("chkShowMeritOnHome");
+        if (chkMeritHome) {
+          chkMeritHome.onchange = async () => {
+            state.config.showMeritListOnHome = chkMeritHome.checked;
+            await saveConfigToFirestore();
+            showBanner(chkMeritHome.checked ? "Merit List table shown on Home page!" : "Merit List table hidden from Home page!");
+          };
+        }
         document.getElementById("addMeritLinkBtn").onclick = async () => {
           const testTitle = document.getElementById("meritTitleInp").value.trim();
           const category = document.getElementById("meritCatInp").value || "DAILY";
@@ -7717,6 +7900,7 @@
         blocks: state.config.blocks,
         socialLinks: state.config.socialLinks,
         meritListLinks: state.config.meritListLinks || [],
+        showMeritListOnHome: state.config.showMeritListOnHome !== false,
         updatedAt: serverTimestamp()
       });
       writePortalCache();
