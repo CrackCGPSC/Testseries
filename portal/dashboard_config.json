@@ -20,7 +20,7 @@
       "imageMaxHeight": 300,
       "imageFit": "CONTAIN",
       "videoFormat": "AUTO",
-      "visible": true,
+      "visible": false,
       "orderIndex": 0
     },
     {
@@ -116,5 +116,5 @@
       "orderIndex": 0
     }
   ],
-  "updatedAtMs": 1798435866740
+  "updatedAtMs": 1798437322450
 }
