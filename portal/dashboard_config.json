@@ -24,20 +24,20 @@
       "orderIndex": 0
     },
     {
-      "orderIndex": 1,
-      "body": "1. Register once with your Name, Date of Birth, Email & Mobile to receive your permanent Roll Number.\n\n2. Scheduled tests allow 1 attempt inside the active time window and track app switches.\n\n3. Final Rank List PDF unlocks automatically once the exam window closes.",
+      "id": "notice_instructions",
       "type": "TEXT_ARTICLE",
       "badgeText": "IMPORTANT",
-      "imageWidthPercent": 100,
-      "videoFormat": "AUTO",
-      "resolvedMediaUrl": "",
-      "imageFit": "CONTAIN",
-      "layoutWidth": "FULL",
+      "title": "Exam Guidelines & Merit Rank Rules",
+      "body": "1. Register once With Email id to receive your permanent Roll Number.\n\n2. Scheduled tests allow 1 attempt inside the active time window and track app switches.\n\n3. Final Rank List PDF unlocks automatically once the exam window closes.",
       "driveUrl": "",
+      "resolvedMediaUrl": "",
+      "layoutWidth": "FULL",
+      "imageWidthPercent": 100,
       "imageMaxHeight": 300,
+      "imageFit": "CONTAIN",
+      "videoFormat": "AUTO",
       "visible": true,
-      "id": "notice_instructions",
-      "title": "Exam Guidelines & Merit Rank Rules"
+      "orderIndex": 1
     }
   ],
   "socialLinks": [
@@ -116,5 +116,5 @@
       "orderIndex": 0
     }
   ],
-  "updatedAtMs": 1798035556863
+  "updatedAtMs": 1798435115269
 }
